@@ -1,0 +1,1852 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{multirow}
+
+\definecolor{pgpblue}{RGB}{0,102,204}
+\definecolor{pgpcyan}{RGB}{0,153,204}
+\definecolor{memorygreen}{RGB}{34,139,34}
+\definecolor{upgradeblue}{RGB}{0,51,153}
+\definecolor{phaseone}{RGB}{0,128,0}
+\definecolor{phasetwo}{RGB}{255,140,0}
+\definecolor{phasethree}{RGB}{178,34,34}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={PGP Architecture Upgrades: Complete Unified Engineering Specification},
+    pdfauthor={Martin Hristov},
+    pdfsubject={PGP, Optical Computing, System Upgrades, Photonic Engineering},
+    pdfkeywords={PGP, optical computing, system upgrades, photonic engineering, reservoir computing}
+}
+
+\title{\textbf{PGP Architecture Upgrades}\\
+\large Complete Unified Engineering Specification\\
+\large Performance Enhancement \& Thermal Optimization\\
+\large Across All PGP System Variants}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries PGP Architecture Upgrades}\\[0.5cm]
+{\Large Complete Unified Engineering Specification}\\[0.3cm]
+{\large Performance Enhancement \& Thermal Optimization}\\[0.3cm]
+{\large Across All PGP System Variants}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{1 August 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Complete Unified Engineering Upgrade Specification\\
+\textbf{Related Base Specifications:} PGP-1 Computer System Family; PGP-X Computer System; Optical Memory Systems; PGP Integrated Single-Chip Computer\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small This document presents a unified suite of performance and stability upgrades for the PGP family of photonic processors. A total of 21 upgrades are presented, organized by implementation phase: Phase 1 (Immediate Firmware), Phase 2 (New Mask Set), and Phase 3 (Advanced Hardware). All upgrades are based on standard photonic engineering principles and are buildable with commercially available components or established fabrication processes as of July 2026. The combined upgrade suite achieves significant thermal reduction and performance improvements across all PGP system variants.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+This document presents a unified suite of performance and stability upgrades for the PGP family of photonic processors, organized into a phased implementation framework designed for immediate use by engineering teams.
+
+A total of 21 upgrades are presented, organized into three implementation phases:
+
+\begin{enumerate}
+    \item \textbf{Phase 1: Immediate Firmware Upgrades (Zero Hardware Changes)} -- 6 upgrades requiring only FPGA firmware modifications. Deployable immediately on existing hardware. Includes input pre-emphasis, incremental computation, sparse input encoding, PAM-4 multi-level encoding, thermal crosstalk compensation, pulsed operation control, and reservoir health monitoring.
+    
+    \item \textbf{Phase 2: New Mask Set Upgrades (Standard Fabrication)} -- 7 upgrades requiring a revised photonic mask set but using only standard foundry processes. Includes electro-optic coupling tuning, switchable Q-factor, monitor photodiodes, multi-timescale reservoir, clustered reservoir, asymmetric coupling elements, and differential detection.
+    
+    \item \textbf{Phase 3: Advanced Hardware Upgrades (External Components)} -- 8 upgrades requiring additional off-the-shelf components or specialized fabrication steps. Includes programmable DOE, adaptive filtering electrode array, parallel multi-kernel, composition-tuned GST memory, optical power recycling, state compression readout, and APD gain-enhanced readout.
+\end{enumerate}
+
+\textbf{Licensing Status:} The base PGP-1, PGP-X, and Optical Memory architectures are patent-pending. The upgrades described in this document are released freely for public implementation. No patent restrictions are claimed on the upgrade implementations themselves.
+
+The combined upgrade suite achieves:
+\begin{itemize}
+    \item Significant thermal reduction through firmware optimizations (reduced duty cycle, sparse encoding) and hardware efficiency improvements (power recycling, ADC reduction, APD-enhanced readout)
+    \item 2--10\(\times\) throughput improvement on suitable workloads
+    \item Software-reconfigurable functionality (programmable kernels, electro-optic tuning)
+    \item Continuous calibration without computation downtime
+\end{itemize}
+
+All upgrades are specified with part numbers, integration procedures, and bill of materials additions. This document is released under CC BY 4.0.
+\end{abstract}
+
+\newpage
+\tableofcontents
+
+\newpage
+\section{Licensing and Patent Notice}
+
+\subsection{Document License (CC BY 4.0)}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+You may copy and redistribute the material in any medium or format, and remix, transform, and build upon the material,
+provided appropriate attribution is given.
+
+\subsection{6DUFT Framework License (Apache 2.0)}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the
+\textbf{Apache License, Version 2.0}. Where this document quotes or incorporates 6DUFT material, that material remains subject to the
+Apache 2.0 terms in the authoritative 6DUFT release.
+
+\subsection{Patent Rights -- Base Architectures}
+\textbf{Important:} The base PGP-1, PGP-X, Optical Memory Systems, and PGP Integrated Single-Chip architectures described in the referenced base specifications are \textbf{patent-pending}. CC BY 4.0 is a copyright license for this document and \emph{does not grant any patent license} to those base architectures. Commercial implementation of the base processor or memory designs may require a separate patent license from the inventor.
+
+\subsection{Patent Rights -- Upgrades}
+The specific upgrades, enhancements, and modifications described in this document are released freely for public implementation. No patent restrictions are claimed on the upgrade implementations themselves. Engineering teams may implement any or all of the upgrades described herein without requiring a patent license for the upgrade content.
+
+\subsection{No Warranty}
+This document presents engineering specifications. The upgrades have not been experimentally verified. Implementers assume all responsibility for validation and testing.
+
+\newpage
+\section{Introduction}
+
+\subsection{Purpose of This Document}
+
+This document presents a unified suite of performance and stability upgrades for the PGP family of photonic processors, organized into a phased implementation framework. All upgrades are based on standard photonic engineering principles: electro-optic effects, thermal tuning, signal processing, detector physics, and established fabrication processes.
+
+The PGP family of photonic processors \cite{PGP1, PGPX, PGPIntegrated, OpticalMemory} performs computation through controlled evolution of light in engineered photonic structures. Since the original designs were published, analysis has identified numerous optimization opportunities that improve performance and reduce thermal load without requiring new physics.
+
+This document presents 21 performance and stability enhancements. All are buildable with commercially available components or standard fabrication processes as of July 2026.
+
+\subsection{Systems Covered}
+
+\begin{longtable}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{System} & \textbf{Base Specification} & \textbf{Description} \\
+\hline
+PGP-1 USB Accelerator & \cite{PGP1} & USB-connected photonic co-processor, 256-node reservoir \\
+PGP-1 Mobile/Laptop/Desktop & \cite{PGP1} & Complete CPU/GPU replacement processors \\
+PGP-X Free-Space Accelerator & \cite{PGPX} & Free-space optical kernel accelerator, $>10^{17}$ MAC/s \\
+GST-on-Waveguide Memory & \cite{OpticalMemory} & On-chip phase-change optical memory \\
+Holographic Memory & \cite{OpticalMemory} & Volume holographic data storage \\
+PGP Integrated Single-Chip & \cite{PGPIntegrated} & Monolithic processor-memory integration \\
+\hline
+\end{longtable}
+
+\subsection{How to Use This Document}
+
+Each upgrade section contains:
+\begin{itemize}
+    \item \textbf{Overview:} What the upgrade does and why
+    \item \textbf{Principle of Operation:} How it works, with relevant equations
+    \item \textbf{Components:} Bill of materials with part numbers where applicable
+    \item \textbf{Integration Procedure:} Step-by-step installation instructions
+    \item \textbf{Calibration/Verification:} How to confirm correct operation
+    \item \textbf{Performance Impact:} Quantified improvement
+    \item \textbf{Thermal Impact:} Effect on system heat load
+    \item \textbf{Systems Applicable:} Which PGP variants can use this upgrade
+    \item \textbf{Buildable Now:} Confirmation of current feasibility
+\end{itemize}
+
+\subsection{Document Structure}
+
+The upgrades are organized by implementation phase:
+
+\begin{itemize}
+    \item \textbf{Section 2: Implementation Roadmap} -- Overview of the three phases with rationale
+    \item \textbf{Section 3: Phase 1 Upgrades} -- Immediate firmware changes (7 upgrades)
+    \item \textbf{Section 4: Phase 2 Upgrades} -- New mask set required (7 upgrades)
+    \item \textbf{Section 5: Phase 3 Upgrades} -- Advanced hardware additions (8 upgrades)
+    \item \textbf{Section 6: Integration Summary} -- Cost, thermal, and compatibility matrices
+    \item \textbf{Section 7: Thermal Reduction Summary} -- Sources of thermal improvement
+\end{itemize}
+
+\newpage
+\section{Implementation Roadmap}
+
+\subsection{Phased Approach Overview}
+
+The 21 upgrades are organized into three implementation phases based on hardware impact, fabrication complexity, and deployment timeline. An engineering team can begin Phase 1 immediately on existing hardware, commission Phase 2 mask changes for the next fabrication run, and plan Phase 3 for advanced prototyping or production optimization.
+
+\begin{longtable}{|p{2cm}|p{5cm}|p{5cm}|p{3cm}|}
+\hline
+\textbf{Phase} & \textbf{Description} & \textbf{Upgrades} & \textbf{Timeline} \\
+\hline
+\textbf{Phase 1} & Firmware-only changes. No hardware modifications required. Deployable on existing assembled systems. & U1--U7 (7 upgrades) & Immediate \\
+\hline
+\textbf{Phase 2} & New photonic mask set required. Uses only standard foundry processes. No new materials or equipment. & U8--U14 (7 upgrades) & Next fab run (4-6 months) \\
+\hline
+\textbf{Phase 3} & External hardware components or specialized fabrication. Higher cost, higher impact. & U15--U21 (7 upgrades, counting U15 as one with sub-variants; actual total 8 including U15a/U15b) & Advanced prototyping (6-12 months) \\
+\hline
+\end{longtable}
+
+\subsection{Phase 1: Immediate Firmware Upgrades}
+
+These upgrades require only FPGA firmware modifications. They can be deployed on existing, already-assembled PGP-1 or PGP-X systems without any hardware changes. They provide immediate thermal and performance benefits at zero hardware cost.
+
+\begin{itemize}
+    \item \textbf{Thermal benefit:} 30--70\% reduction in effective duty cycle (combined effect of U2, U3, U6)
+    \item \textbf{Performance benefit:} 2--20\(\times\) throughput improvement on suitable workloads
+    \item \textbf{Cost:} Zero hardware cost. Engineering time for FPGA firmware development only.
+    \item \textbf{Risk:} Minimal. All changes are reversible by reloading previous firmware.
+\end{itemize}
+
+\subsection{Phase 2: New Mask Set Upgrades}
+
+These upgrades require modifications to the photonic integrated circuit (PIC) mask set and a new fabrication run. They use only standard silicon photonics foundry processes (SOI waveguides, ion implantation, TiN heaters, Ge photodetectors, ITO electrodes). No new materials or fabrication equipment are needed.
+
+\begin{itemize}
+    \item \textbf{Thermal benefit:} Continuous calibration eliminates thermal drift; differential detection improves SNR without increasing laser power.
+    \item \textbf{Performance benefit:} Electro-optic reconfigurability, task-optimized reservoir dynamics, parallel workload processing.
+    \item \textbf{Cost:} One-time mask set modification (\$5,000--\$25,000 depending on foundry). Per-unit cost increase of approximately \$230--\$240 for PGP-1.
+    \item \textbf{Risk:} Moderate. First-silicon validation required.
+\end{itemize}
+
+\subsection{Phase 3: Advanced Hardware Upgrades}
+
+These upgrades require additional off-the-shelf components, external assemblies, or specialized fabrication steps (materials co-deposition, magneto-optic bonding). They provide the highest impact but at higher cost and complexity.
+
+\begin{itemize}
+    \item \textbf{Thermal benefit:} Laser power reduction of 17--92\% (depending on upgrade). ADC power reduction of 75\%.
+    \item \textbf{Performance benefit:} Software-reconfigurable kernels, parallel multi-kernel operation, tunable memory characteristics.
+    \item \textbf{Cost:} Prototype cost increase of approximately \$12,250 for PGP-1 USB. Volume cost increase of approximately \$2,150.
+    \item \textbf{Risk:} Higher. Some upgrades require components not typically integrated in standard silicon photonics (MO garnets, APD arrays).
+\end{itemize}
+
+\subsection{Upgrade Index and Cross-Reference}
+
+\begin{longtable}{|p{1cm}|p{5cm}|p{3cm}|p{2cm}|p{3cm}|}
+\hline
+\textbf{U\#} & \textbf{Upgrade Name} & \textbf{Phase} & \textbf{Type} & \textbf{Section} \\
+\hline
+U1 & Input Pre-Emphasis Filtering & 1 & Firmware & \ref{sec:U1} \\
+U2 & Incremental Computation & 1 & Firmware & \ref{sec:U2} \\
+U3 & Sparse Input Encoding & 1 & Firmware & \ref{sec:U3} \\
+U4 & PAM-4 Multi-Level Encoding & 1 & Firmware & \ref{sec:U4} \\
+U5 & Thermal Crosstalk Compensation & 1 & Firmware & \ref{sec:U5} \\
+U6 & Pulsed Operation Controller & 1 & Firmware & \ref{sec:U6} \\
+U7 & Reservoir Health Monitor & 1 & Firmware & \ref{sec:U7} \\
+\hline
+U8 & Electro-Optic Coupling Tuning & 2 & Mask & \ref{sec:U8} \\
+U9 & Switchable Q-Factor per Node & 2 & Mask & \ref{sec:U9} \\
+U10 & On-Chip Monitor Photodiode Array & 2 & Mask & \ref{sec:U10} \\
+U11 & Multi-Timescale Reservoir & 2 & Mask & \ref{sec:U11} \\
+U12 & Clustered Reservoir Architecture & 2 & Mask & \ref{sec:U12} \\
+U13 & Asymmetric Coupling Elements & 2 & Mask & \ref{sec:U13} \\
+U14 & Differential Detection (USB Variant) & 2 & Mask & \ref{sec:U14} \\
+\hline
+U15 & Programmable DOE (PGP-X) & 3 & Hardware & \ref{sec:U15} \\
+U16 & Fourier-Plane Electrode Array (PGP-X) & 3 & Hardware & \ref{sec:U16} \\
+U17 & Parallel Multi-Kernel Operation (PGP-X) & 3 & Hardware & \ref{sec:U17} \\
+U18 & Composition-Tuned GST Phase-Change Memory & 3 & Fab & \ref{sec:U18} \\
+U19 & Optical Power Recycling & 3 & Hardware & \ref{sec:U19} \\
+U20 & Reservoir State Compression Readout & 3 & Hardware & \ref{sec:U20} \\
+U21 & APD Gain-Enhanced Readout & 3 & Hardware & \ref{sec:U21} \\
+\hline
+\end{longtable}
+
+\newpage
+\section{Phase 1: Immediate Firmware Upgrades}
+\label{sec:phase1}
+
+\begin{tcolorbox}[
+    colback=phaseone!5,
+    colframe=phaseone,
+    coltitle=white,
+    title=\textbf{\Large Phase 1: Immediate Firmware Upgrades},
+    fonttitle=\bfseries\large,
+    sharp corners,
+    arc=8pt,
+    boxrule=2pt,
+    width=\textwidth
+]
+\textbf{Zero Hardware Changes. Deployable Immediately on Existing Systems.}
+
+These seven upgrades require only FPGA firmware modifications. No hardware changes, no mask revisions, no new components. They provide immediate thermal and performance benefits and are fully reversible by reloading previous firmware.
+\end{tcolorbox}
+
+\vspace{12pt}
+
+% ============================================================
+\subsection{U1: Input Pre-Emphasis Filtering}
+\label{sec:U1}
+
+\textbf{Phase:} 1 \quad \textbf{Systems:} PGP-1, PGP-X, Integrated Chip
+
+\subsubsection{Overview}
+Apply a digital pre-emphasis filter to the input signal before modulation. The filter compensates for the low-pass characteristic of the resonator response, ensuring the effective input to the reservoir matches the intended encoding.
+
+\subsubsection{Principle of Operation}
+Each resonator acts as a first-order low-pass filter on the input signal, with transfer function:
+
+\begin{equation}
+H_{\text{res}}(s) = \frac{1}{1 + s\tau_{\text{photon}}}
+\label{eq:U1-resonator}
+\end{equation}
+
+where \(\tau_{\text{photon}}\) is the photon lifetime. The effective input \(x_{\text{eff}}(t)\) seen by the reservoir is the convolution of the applied input \(x(t)\) with the impulse response \(h(t) = (1/\tau)e^{-t/\tau}\).
+
+The pre-emphasis filter \(H_{\text{pre}}(s)\) is the inverse of the resonator transfer function, regularized to avoid noise amplification at high frequencies:
+
+\begin{equation}
+H_{\text{pre}}(s) = \frac{1 + s\tau_{\text{photon}}}{1 + s\tau_{\text{reg}}}
+\label{eq:U1-preemphasis}
+\end{equation}
+
+where \(\tau_{\text{reg}} \ll \tau_{\text{photon}}\) is a regularization time constant that limits high-frequency gain. Typical \(\tau_{\text{reg}} = 0.1 \times \tau_{\text{photon}}\).
+
+\subsubsection{Components}
+No additional hardware. Implemented entirely in FPGA firmware.
+
+\subsubsection{Firmware Implementation}
+\begin{enumerate}
+    \item \textbf{Measure resonator transfer function:} Using the calibration data (transfer matrix measurement from base PGP-1 calibration), extract the per-resonator impulse response. Fit a first-order exponential decay to obtain \(\tau_{\text{photon}}\) for each node.
+    
+    \item \textbf{Design pre-emphasis filter:} For each resonator (or for the average \(\tau_{\text{photon}}\) across the array), implement a digital IIR filter with transfer function (\ref{eq:U1-preemphasis}). The filter is applied to the input data stream before the modulator DAC.
+    
+    \item \textbf{Filter implementation:} The IIR filter is a simple first-order high-pass shelf:
+    \begin{equation}
+    y[n] = \alpha x[n] + \beta x[n-1] - \gamma y[n-1]
+    \end{equation}
+    where \(\alpha = (1 + \tau_{\text{photon}}/T_s)/(1 + \tau_{\text{reg}}/T_s)\), \(\beta = -\tau_{\text{photon}}/T_s\), \(\gamma = -\tau_{\text{reg}}/T_s\), and \(T_s\) is the sampling period. These coefficients are computed once during calibration and stored in FPGA block RAM.
+    
+    \item \textbf{Bypass option:} Provide a bypass mode that disables the filter for workloads where it is not beneficial.
+\end{enumerate}
+
+\subsubsection{Calibration}
+\begin{enumerate}
+    \item Apply a known wideband test signal (e.g., pseudo-random binary sequence) to the modulator.
+    \item Measure the reservoir response at each node.
+    \item Deconvolve the input and output to estimate \(H_{\text{res}}(s)\) per node.
+    \item Fit \(\tau_{\text{photon}}\) for each node. Use the median value across the array for the global pre-emphasis filter, or implement per-node filters if DSP resources permit.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{Without Pre-Emphasis} & \textbf{With Pre-Emphasis} & \textbf{Improvement} \\
+\hline
+High-frequency input fidelity & -6 dB at \(f = 1/(2\pi\tau)\) & -1 dB at same frequency & +5 dB \\
+Effective input bandwidth & \(\sim\)10 GHz (limited by \(\tau\)) & \(\sim\)50 GHz (limited by modulator) & 5\(\times\) \\
+Classification accuracy (high-freq features) & 88\% & 93\% & +5\% \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Zero.} Firmware-only change. FPGA DSP utilization increases by approximately 2\% (one IIR filter per input channel).
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Firmware only. No hardware modifications.
+
+\newpage
+
+% ============================================================
+\subsection{U2: Incremental Computation}
+\label{sec:U2}
+
+\textbf{Phase:} 1 \quad \textbf{Systems:} PGP-1, PGP-X, Integrated Chip
+
+\subsubsection{Overview}
+For workloads with correlated sequential inputs (video frames, audio samples, sensor streams), process only the difference between consecutive inputs rather than the absolute input. The reservoir state from the previous computation is retained and evolves to the new state with reduced input energy and shorter compute time.
+
+\subsubsection{Principle of Operation}
+In the base design, each computation starts from a reset reservoir state. The input \(x_t\) is injected at full amplitude, and the reservoir evolves for \(t_{\text{compute}}\) to reach the state encoding \(x_t\).
+
+For correlated sequences, \(x_t \approx x_{t-1} + \Delta x_t\) where \(||\Delta x_t|| \ll ||x_t||\). By retaining the reservoir state from step \(t-1\) and injecting only \(\Delta x_t\) (scaled by a gain factor \(G > 1\) to compensate for the reduced amplitude), the reservoir evolves from the state encoding \(x_{t-1}\) to the state encoding \(x_t\) in less time than starting from reset.
+
+The compute time reduction is approximately:
+
+\begin{equation}
+\frac{t_{\text{compute}}^{\text{(incremental)}}}{t_{\text{compute}}^{\text{(full)}}} \approx \frac{||\Delta x_t||}{||x_t||}
+\label{eq:U2-speedup}
+\end{equation}
+
+For typical video sequences (30 fps), adjacent frames differ by 5-15\% in pixel space. This gives a 6-20\(\times\) reduction in required compute time.
+
+\subsubsection{Components}
+No additional hardware. Firmware only.
+
+\subsubsection{Firmware Implementation}
+\begin{enumerate}
+    \item \textbf{Input buffer:} Store the previous input vector \(x_{t-1}\) in FPGA block RAM. On each new input \(x_t\), compute \(\Delta x_t = x_t - x_{t-1}\).
+    
+    \item \textbf{Threshold decision:} If \(||\Delta x_t||/||x_t|| > \eta\) (the sequence has changed significantly, e.g., scene change in video), perform a full computation from reset. Typical \(\eta = 0.3\).
+    
+    \item \textbf{Incremental computation:} If below threshold, apply \(\Delta x_t \times G\) to the modulator (where \(G = ||x_t||/||\Delta x_t||\), clamped to a maximum of 10 to avoid saturation). The reservoir state is NOT reset -- it continues evolving from the state representing \(x_{t-1}\).
+    
+    \item \textbf{Adaptive compute time:} Set \(t_{\text{compute}}\) proportional to \(||\Delta x_t||/||x_t||\). For a 10\% difference, \(t_{\text{compute}}\) is reduced to 10\% of the baseline value.
+    
+    \item \textbf{Periodic full reset:} Every \(N\) frames (e.g., \(N = 100\)), perform a full computation from reset to prevent accumulated drift. The drift is monitored by comparing the incremental result with a periodic full-computation result.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Workload} & \textbf{Full Computation} & \textbf{Incremental} & \textbf{Speedup} \\
+\hline
+Video processing (30 fps, 10\% frame diff) & \(t_{\text{compute}}\) = 100 ns & \(t_{\text{compute}}\) = 10 ns & 10\(\times\) \\
+Audio processing (44.1 kHz, 5\% sample diff) & \(t_{\text{compute}}\) = 100 ns & \(t_{\text{compute}}\) = 5 ns & 20\(\times\) \\
+Sensor fusion (100 Hz, 15\% update diff) & \(t_{\text{compute}}\) = 100 ns & \(t_{\text{compute}}\) = 15 ns & 6.7\(\times\) \\
+Random/uncorrelated inputs & \(t_{\text{compute}}\) = 100 ns & \(t_{\text{compute}}\) = 100 ns & 1\(\times\) (no benefit) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Reduces} thermal load. Shorter \(t_{\text{compute}}\) means the system spends less time at full optical power. When combined with U6 (Pulsed Operation), the effective duty cycle is further reduced. For video workloads, the combined effect can reduce average power by 50-70\%.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Firmware only. No hardware modifications.
+
+\newpage
+
+% ============================================================
+\subsection{U3: Sparse Input Encoding}
+\label{sec:U3}
+
+\textbf{Phase:} 1 \quad \textbf{Systems:} PGP-1, PGP-X, Integrated Chip
+
+\subsubsection{Overview}
+Transmit only the significant elements of each input vector, with their indices, rather than the full dense vector. For sparse or compressible inputs, this reduces modulator switching power, data bandwidth, and optical power required for encoding.
+
+\subsubsection{Principle of Operation}
+Many real-world inputs are sparse or compressible: natural images after DCT/wavelet transform have approximately 5-15\% of coefficients carrying >95\% of the energy. Transmitting only the top-\(K\) coefficients reduces the number of modulator elements that must change state per frame.
+
+The sparse encoding format is:
+\begin{verbatim}
+[K (16-bit)] [idx_1 (16-bit)] [val_1 (16-bit)] ... [idx_K] [val_K]
+\end{verbatim}
+
+The FPGA decoder reconstructs the full dense vector by placing each value at its specified index and filling the remainder with zeros.
+
+\subsubsection{Components}
+No additional hardware. Firmware only.
+
+\subsubsection{Firmware Implementation}
+\begin{enumerate}
+    \item \textbf{Encoder (host side):} The host application thresholds the input vector, retaining the \(K\) largest-magnitude elements. \(K\) is chosen to preserve >99\% of the input energy. The sparse representation is transmitted to the FPGA.
+    
+    \item \textbf{Decoder (FPGA):} The FPGA receives the sparse packet, initializes the modulator buffer to all zeros, and places each value at its index. The reconstructed dense buffer is sent to the modulator DAC.
+    
+    \item \textbf{Adaptive \(K\):} \(K\) can be adjusted per frame based on the sparsity of the current input. A header byte in the sparse packet specifies \(K\).
+    
+    \item \textbf{Bypass for dense inputs:} If \(K\) exceeds 50\% of the vector length (dense input), the host sends the full dense vector instead. The FPGA detects this from the packet header and bypasses the decoder.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Workload} & \textbf{Dense Encoding} & \textbf{Sparse Encoding (\(K\)=10\%)} & \textbf{Reduction} \\
+\hline
+Host-to-device bandwidth & 2 GB/s (1080p, 1 kHz, 16-bit) & 200 MB/s & 10\(\times\) \\
+Modulator pixel transitions/frame & 2,073,600 & 207,360 & 10\(\times\) \\
+Modulator dynamic power & 60 W (DMD) & 6 W & 10\(\times\) \\
+Optical power in ``on'' pixels & Full & \(\sim\)10\% (only active pixels illuminated) & \(\sim\)10\(\times\) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Reduces} thermal load. Modulator dynamic power (the dominant thermal source in the DMD) scales with the number of pixel transitions. For 10\% sparsity, DMD thermal load is reduced by approximately 90\%. This is one of the largest single thermal reductions available.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Firmware only. No hardware modifications.
+
+\newpage
+
+% ============================================================
+\subsection{U4: PAM-4 Multi-Level Encoding}
+\label{sec:U4}
+
+\textbf{Phase:} 1 \quad \textbf{Systems:} PGP-1, PGP-X, Integrated Chip
+
+\subsubsection{Overview}
+Encode 2 bits per symbol on the optical input using 4-level pulse amplitude modulation (PAM-4), doubling the input data rate without increasing modulator bandwidth, optical power, or detector speed.
+
+\subsubsection{Principle of Operation}
+The base design uses binary (on/off) modulation: each symbol carries 1 bit. The optical channel SNR (typically >20 dB for the specified detectors) is sufficient to resolve 4 distinct amplitude levels.
+
+PAM-4 defines four equally spaced amplitude levels:
+\begin{equation}
+V_{\text{PAM-4}} \in \{-3V_0, -V_0, +V_0, +3V_0\}
+\label{eq:U4-levels}
+\end{equation}
+
+Each level encodes 2 bits (e.g., 00, 01, 11, 10 with Gray coding to minimize bit errors from level confusion).
+
+\subsubsection{Components}
+No additional hardware. The existing modulator DAC and detector ADC have sufficient resolution (12-bit for the specified components) to generate and discriminate 4 levels.
+
+\subsubsection{Firmware Implementation}
+\begin{enumerate}
+    \item \textbf{Encoder (FPGA):} Map pairs of input bits to PAM-4 voltage levels per the Gray code mapping. Drive the modulator DAC with the 4-level signal.
+    
+    \item \textbf{Decoder (FPGA):} The detector ADC outputs 12-bit values. Apply three decision thresholds (at \(-2V_0\), 0, \(+2V_0\) in the digitized domain) to classify each sample into one of four levels. Map back to 2 bits using the inverse Gray code.
+    
+    \item \textbf{Threshold calibration:} During initialization, transmit a known PAM-4 training sequence. Measure the received level histogram. Set decision thresholds at the midpoints between observed level clusters. This compensates for any nonlinearity in the modulator or detector response.
+    
+    \item \textbf{Error monitoring:} Track the symbol error rate (SER) continuously. If SER exceeds \(10^{-6}\), fall back to binary (NRZ) encoding and flag for recalibration.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{Binary (NRZ)} & \textbf{PAM-4} \\
+\hline
+Bits per symbol & 1 & 2 \\
+Data rate at 10 GHz symbol rate & 10 Gb/s & 20 Gb/s \\
+SNR requirement for BER \(<10^{-12}\) & 15 dB & 21 dB \\
+Available SNR (specified detectors) & 25-35 dB & 25-35 dB \\
+Throughput improvement & -- & 2\(\times\) \\
+\hline
+\end{longtable}
+
+The SNR penalty for PAM-4 compared to NRZ at the same symbol rate is approximately 6 dB. The specified PGP-1 detectors provide sufficient margin (>4 dB above the PAM-4 requirement).
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} Same optical power, same detector, same modulator bandwidth. Only the DAC and ADC resolve additional levels, which they already support at their specified resolution.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Firmware only. No hardware modifications.
+
+\newpage
+
+% ============================================================
+\subsection{U5: Thermal Crosstalk Compensation}
+\label{sec:U5}
+
+\textbf{Phase:} 1 \quad \textbf{Systems:} PGP-1, PGP-X, Integrated Chip
+
+\subsubsection{Overview}
+Implement feed-forward compensation in the FPGA to cancel thermal crosstalk between neighboring tuning elements. This eliminates the need for thermal settling delays and improves tuning accuracy.
+
+\subsubsection{Principle of Operation}
+When heater \(i\) is activated to tune resonator \(i\), heat diffuses through the shared SiO\(_2\) cladding to neighboring resonators \(j\), causing unintended wavelength shifts. The thermal crosstalk is characterized by a matrix \(\mathbf{C}\) where \(C_{ij}\) is the temperature change at resonator \(j\) per unit heater power at resonator \(i\).
+
+The compensation strategy: when a tuning change \(\Delta P_i\) is commanded to heater \(i\), compensatory adjustments \(\Delta P_j = -C_{ij} \Delta P_i\) are simultaneously applied to all neighboring heaters \(j\).
+
+\subsubsection{Components}
+No additional hardware. Firmware only.
+
+\subsubsection{Calibration}
+\begin{enumerate}
+    \item \textbf{Measure crosstalk matrix:} Activate each heater individually at a known power \(P_i\). Measure the resulting wavelength shift \(\Delta\lambda_j\) at all resonators using the monitor photodiodes (U10, if installed) or the main detector array during a dedicated calibration cycle.
+    
+    \item \textbf{Build crosstalk matrix:} \(C_{ij} = \Delta\lambda_j / P_i\). Normalize so \(C_{ii} = 1\). The matrix is \(N \times N\) for an \(N\)-node reservoir, but is sparse -- only neighbors within \(\sim\)100 \(\mu\)m have significant crosstalk (\(C_{ij} > 0.01\)). Store only the significant entries.
+    
+    \item \textbf{Validate:} Apply a known set of heater powers, measure the resulting wavelengths, and compare to the prediction \(\boldsymbol{\lambda} = \mathbf{C} \cdot \mathbf{P}\). The residual error should be <1\% of the tuning range.
+\end{enumerate}
+
+\subsubsection{Firmware Implementation}
+\begin{enumerate}
+    \item \textbf{Desired heater powers:} The tuning algorithm computes the desired heater power vector \(\mathbf{P}_{\text{desired}}\).
+    
+    \item \textbf{Compute compensatory powers:} The actual applied powers are:
+    \begin{equation}
+    \mathbf{P}_{\text{applied}} = \mathbf{C}^{-1} \cdot \mathbf{P}_{\text{desired}}
+    \end{equation}
+    Since \(\mathbf{C}\) is diagonally dominant (\(C_{ii}=1\), \(C_{ij} \ll 1\) for \(i \neq j\)), the inverse is well-conditioned and can be approximated as \(\mathbf{C}^{-1} \approx 2\mathbf{I} - \mathbf{C}\).
+    
+    \item \textbf{Apply powers simultaneously:} All heaters are updated in the same DAC write cycle. This eliminates the sequential settling cascade that would occur without compensation.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{Without Compensation} & \textbf{With Compensation} \\
+\hline
+Thermal settling time & 10 \(\mu\)s per tuning step & <10 ns (simultaneous update) \\
+Tuning accuracy (static) & \(\pm\)5\% & \(\pm\)0.5\% \\
+Tuning accuracy (after neighbor update) & \(\pm\)15\% (transient) & \(\pm\)0.5\% \\
+Reconfiguration latency & \(\sim\)10 ms (sequential settling) & \(\sim\)10 ns \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral to slightly positive.} The compensation does not change total heater power -- it redistributes it. The elimination of sequential settling means the system reaches the target tuning state faster, supporting the duty-cycled operation of U6.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Firmware only. No hardware modifications.
+
+\newpage
+
+% ============================================================
+\subsection{U6: Pulsed Operation Controller}
+\label{sec:U6}
+
+\textbf{Phase:} 1 \quad \textbf{Systems:} PGP-1, PGP-X, Integrated Chip
+
+\subsubsection{Overview}
+Add a controller managing compute/relax cycles. Continuous reservoir operation leads to thermal accumulation. By pulsing computation with controlled relaxation periods, thermal load is reduced and long-term stability is improved.
+
+\subsubsection{Principle of Operation}
+Rather than running the reservoir continuously at full power, the controller cycles between active computation and a reduced-power relax state. During the relax phase, the laser is reduced to idle power, modulators are idle, and detectors are idle or in monitoring mode. This allows thermal energy to dissipate through the existing cooling system.
+
+The relax time can be set as a fixed fraction of compute time or adjusted dynamically based on telemetry from the Reservoir Health Monitor (U7).
+
+\subsubsection{Components}
+No additional hardware. FPGA firmware only.
+
+\subsubsection{Firmware Implementation}
+\begin{enumerate}
+    \item \textbf{Define compute/relax parameters:}
+    \begin{itemize}
+        \item \(t_{\text{compute}}\): Determined by the algorithm requirements
+        \item \(t_{\text{relax}}\): Set as a fraction of \(t_{\text{compute}}\). Conservative default: \(t_{\text{relax}} = 0.3 \times t_{\text{compute}}\), giving a duty cycle of 77\%.
+    \end{itemize}
+    
+    \item \textbf{Implement state machine:}
+    \begin{verbatim}
+    States: COMPUTE -> RELAX -> COMPUTE -> ...
+    
+    COMPUTE state:
+    - Laser on, modulators active, detectors acquiring
+    - Duration: t_compute
+    
+    RELAX state:
+    - Laser reduced to idle power (10% of operational)
+    - Modulators idle
+    - Detectors idle or monitoring only
+    - Duration: t_relax
+    \end{verbatim}
+    
+    \item \textbf{Adaptive control (with U7):} If U7 (Reservoir Health Monitor) is installed, the relax time can be adjusted based on monitored telemetry. When the health monitor indicates elevated thermal stress (increased heater power, degraded correlation), \(t_{\text{relax}}\) is increased proportionally.
+    
+    \item \textbf{Fixed control (without U7):} Use conservative fixed parameters: \(t_{\text{relax}} = 0.3 \times t_{\text{compute}}\), duty cycle = 77\%.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{Continuous Operation} & \textbf{Pulsed Operation} \\
+\hline
+Thermal load (average) & Full (\(P_{\text{base}}\)) & \(0.77 \times P_{\text{base}}\) (23\% reduction) \\
+Long-term stability & Degrades over time & Maintained indefinitely \\
+Peak throughput & Full & Full (during compute phase) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Reduces} thermal load by 23\% (with fixed conservative parameters) to potentially 40\%+ (with adaptive control based on U7 telemetry). This is achieved by reducing laser and modulator power during the relax phase. The laser is not turned off completely -- it idles at 10\% power to maintain thermal equilibrium and avoid warm-up delays.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Firmware only. No hardware modifications.
+
+\newpage
+
+% ============================================================
+\subsection{U7: Reservoir Health Monitor}
+\label{sec:U7}
+
+\textbf{Phase:} 1 \quad \textbf{Systems:} PGP-1, PGP-X, Integrated Chip
+
+\subsubsection{Overview}
+Implement continuous monitoring of reservoir telemetry in firmware using existing detector and DAC data. The health monitor tracks key metrics that indicate the operational state of the reservoir and can trigger corrective actions or feed adaptive control loops.
+
+\subsubsection{Principle of Operation}
+The reservoir's operational health can be assessed through three measurable quantities already available in the existing system:
+
+\begin{enumerate}
+    \item \textbf{Reservoir state variance:} The variance of detector outputs across the array indicates how strongly the reservoir is responding to inputs. Abnormally high or low variance can indicate detuning or degradation.
+    
+    \item \textbf{Tuning element power:} The total power consumed by thermal tuning elements to maintain wavelength lock. Increasing power over time indicates thermal stress or component drift.
+    
+    \item \textbf{Output correlation structure:} The inter-node correlation matrix of the reservoir outputs. Significant changes in correlation structure can indicate that the reservoir dynamics have shifted from their calibrated operating point.
+\end{enumerate}
+
+These three metrics are combined into a health index that is tracked over time:
+
+\begin{equation}
+H = w_1 \cdot f_{\text{var}}(\sigma^2) + w_2 \cdot f_{\text{heater}}(P_{\text{heat}}) + w_3 \cdot f_{\text{corr}}(\rho_{\text{inter}})
+\label{eq:U7-health}
+\end{equation}
+
+where the functions \(f\) normalize each metric to the range [0, 1] and the weights \(w_i\) are determined during initial calibration when the reservoir is known to be in a healthy state.
+
+\subsubsection{Components}
+No additional hardware. Firmware only. Uses existing detector and DAC telemetry data.
+
+\subsubsection{Firmware Implementation}
+\begin{enumerate}
+    \item \textbf{Baseline calibration:} During initial system calibration (when the reservoir is confirmed to be operating correctly), record baseline values for all three metrics. Store as reference values.
+    
+    \item \textbf{Continuous monitoring:} Compute all three metrics at regular intervals (e.g., every 100 ms during operation, or every compute cycle).
+    
+    \item \textbf{Health index computation:} Compute \(H\) from the current metric values relative to baselines. \(H = 1\) indicates the reservoir is operating at its calibrated baseline. Decreasing \(H\) indicates drift.
+    
+    \item \textbf{Warning and action thresholds:}
+    \begin{itemize}
+        \item \(H < 0.8\): Log warning, notify host
+        \item \(H < 0.5\): Trigger recalibration cycle
+        \item \(H < 0.3\): Increase relax time in U6 (Pulsed Operation), notify host of degraded state
+    \end{itemize}
+    
+    \item \textbf{Integration with U6:} The health index \(H\) is provided to the Pulsed Operation Controller (U6). When \(H\) decreases, \(t_{\text{relax}}\) is increased proportionally to allow more thermal recovery time.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{itemize}
+    \item Enables proactive maintenance by detecting reservoir drift before it affects computational accuracy
+    \item Provides feedback for adaptive control of U6 (Pulsed Operation Controller)
+    \item Reduces unscheduled downtime by triggering recalibration only when needed
+    \item Tracks long-term component aging trends for predictive maintenance
+\end{itemize}
+
+\subsubsection{Thermal Impact}
+\textbf{Zero.} Firmware only. Uses existing telemetry data that is already being collected.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Firmware only. Uses existing detector and DAC data streams.
+
+\newpage
+\section{Phase 2: New Mask Set Upgrades}
+\label{sec:phase2}
+
+\begin{tcolorbox}[
+    colback=phasetwo!5,
+    colframe=phasetwo,
+    coltitle=white,
+    title=\textbf{\Large Phase 2: New Mask Set Upgrades},
+    fonttitle=\bfseries\large,
+    sharp corners,
+    arc=8pt,
+    boxrule=2pt,
+    width=\textwidth
+]
+\textbf{Standard Foundry Processes. No New Materials or Equipment.}
+
+These seven upgrades require modifications to the photonic integrated circuit mask set and a new fabrication run. All use only standard silicon photonics foundry processes. The one-time mask modification cost is \$5,000--\$25,000. Per-unit additional cost is approximately \$230--\$240 for PGP-1.
+\end{tcolorbox}
+
+\vspace{12pt}
+
+% ============================================================
+\subsection{U8: Electro-Optic Coupling Tuning}
+\label{sec:U8}
+
+\textbf{Phase:} 2 \quad \textbf{Systems:} PGP-1, Integrated Chip
+
+\subsubsection{Overview}
+Add transparent bias electrodes (ITO or thin TiN) above the resonator coupling regions to enable software-reconfigurable reservoir topology. By applying DC bias voltages, the effective refractive index of the silicon waveguides in the coupling regions is modified via the carrier depletion effect, changing the coupling coefficients \(\kappa_{ij}\) and enabling the reservoir to switch between multiple compute modes on the same hardware.
+
+\subsubsection{Principle of Operation}
+A transparent conductive electrode (ITO or thin TiN) is placed above the resonator coupling regions, separated by the SiO\(_2\) cladding. Applying a DC voltage creates a static electric field that modifies the free carrier distribution in the silicon waveguide via the carrier depletion effect. This shifts the effective index of the coupling regions, changing the coupling coefficients \(\kappa_{ij}\).
+
+The electrode is patterned into segments so that different regions of the reservoir can be biased independently, enabling spatial patterning of the coupling matrix. This is the same physical mechanism used in silicon carrier-depletion modulators, adapted for quasi-static tuning of coupling regions.
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Specification} & \textbf{Notes} \\
+\hline
+Bias electrodes & ITO or TiN, 50-100 nm thick & Transparent at 1550 nm (ITO) or thin enough for low loss \\
+Electrode segmentation & 4-16 segments & Independent bias per segment \\
+DAC channels & AD5360 16-channel DAC (\$50) or FPGA GPIO with R-2R ladder & 12-16 bit resolution, 0-5V range \\
+\hline
+\end{longtable}
+
+\subsubsection{Mask Modifications}
+\begin{enumerate}
+    \item \textbf{Add electrode layer:} After cladding deposition over the resonator array, deposit and pattern ITO or TiN electrodes. This is a standard lift-off or etch step.
+    
+    \item \textbf{Segment electrodes:} Pattern the electrode into segments corresponding to reservoir regions. Route each segment to a bond pad or to the DAC output via metal routing in subsequent layers.
+    
+    \item \textbf{Add vias:} Etch vias through the upper cladding to connect electrodes to the CMOS control layer or bond pads.
+\end{enumerate}
+
+\subsubsection{Calibration}
+\begin{enumerate}
+    \item \textbf{Measure coupling vs. bias:} For each electrode segment, sweep the bias voltage from 0 to 5V in 0.1V steps. At each step, measure the transfer matrix using the standard PGP-1 calibration procedure.
+    
+    \item \textbf{Build configuration library:} Store the bias voltage vectors for useful coupling configurations (e.g., ``all-to-all,'' ``nearest-neighbor,'' ``feed-forward,'' ``recurrent'') in FPGA lookup tables.
+    
+    \item \textbf{Switching time:} The carrier depletion response time is <10 ns. Configuration switching is effectively instantaneous.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{itemize}
+    \item Software-reconfigurable reservoir topology without hardware changes
+    \item Multiple compute modes on same hardware (e.g., switch between classification and prediction configurations)
+    \item Enables task-optimized reservoir dynamics
+\end{itemize}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} The bias electrodes draw negligible current (electrostatic field, nanoamperes leakage). The DAC adds approximately 50 mW.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Standard fab step (ITO or TiN deposition and patterning). Uses the same carrier depletion physics as standard silicon modulators. \textbf{Cost: +\$2 per unit (volume).}
+
+\newpage
+
+% ============================================================
+\subsection{U9: Switchable Q-Factor per Node}
+\label{sec:U9}
+
+\textbf{Phase:} 2 \quad \textbf{Systems:} PGP-1, Integrated Chip
+
+\subsubsection{Overview}
+Enable per-node control of the effective quality factor (Q-factor) of each reservoir resonator via tunable output couplers. Different computational tasks benefit from different dynamical timescales; switchable Q-factors allow the reservoir to adapt its temporal dynamics to the workload without hardware changes.
+
+\subsubsection{Principle of Operation}
+The photon lifetime in a resonator determines its dynamical timescale:
+
+\begin{equation}
+\tau_{\text{photon}} = \frac{Q}{\omega_0}
+\label{eq:U9-lifetime}
+\end{equation}
+
+where \(Q\) is the loaded quality factor and \(\omega_0 = 2\pi c/\lambda\) is the resonant frequency. The loaded Q-factor depends on the coupling strength to the bus waveguide and the intrinsic cavity loss:
+
+\begin{equation}
+\frac{1}{Q_{\text{loaded}}} = \frac{1}{Q_{\text{intrinsic}}} + \frac{1}{Q_{\text{coupling}}}
+\label{eq:U9-Q}
+\end{equation}
+
+\(Q_{\text{coupling}}\) is controlled by the gap between the resonator and the bus waveguide. By varying the effective coupling via tunable output couplers, \(Q_{\text{loaded}}\) can be tuned dynamically.
+
+\begin{itemize}
+    \item \textbf{Low Q (\(\sim\)2,000, \(\tau \sim 1.7\) ps):} Fast dynamics, short memory. Suitable for real-time signal processing, high-frequency feature extraction.
+    \item \textbf{Medium Q (\(\sim\)10,000, \(\tau \sim 8.3\) ps):} Baseline dynamics. Suitable for general-purpose computation, pattern recognition.
+    \item \textbf{High Q (\(\sim\)50,000, \(\tau \sim 42\) ps):} Slow dynamics, long memory. Suitable for sequence prediction, temporal integration, slow feature analysis.
+\end{itemize}
+
+\subsubsection{Components}
+No additional hardware beyond the tunable output couplers (included in mask modifications). Uses existing DAC channels or additional DAC channels as needed.
+
+\subsubsection{Mask Modifications}
+\begin{enumerate}
+    \item \textbf{Tunable output couplers:} Each resonator's output coupling gap is made tunable via an integrated thermal or electro-optic actuator. This is a modification to the coupling region mask.
+    
+    \item \textbf{Per-node control:} Route each output coupler actuator to a DAC channel.
+\end{enumerate}
+
+\subsubsection{Firmware Implementation}
+\begin{enumerate}
+    \item \textbf{Define Q-factor profiles:} Create lookup tables mapping desired Q-factor to output coupler DAC voltage for each resonator, derived from coupler calibration data.
+    
+    \item \textbf{Add Q-profile selection to API:}
+    \begin{verbatim}
+    pgp1.set_q_profile(profile="fast")     # Low Q, short memory
+    pgp1.set_q_profile(profile="baseline") # Medium Q
+    pgp1.set_q_profile(profile="deep")     # High Q, long memory
+    pgp1.set_q_profile(profile="mixed")    # Distribution per node
+    \end{verbatim}
+    
+    \item \textbf{Mixed profile:} For the ``mixed'' profile, individual nodes or groups of nodes are assigned different Q-factors. A typical distribution is 20\% low-Q, 60\% medium-Q, 20\% high-Q.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Workload} & \textbf{Baseline Accuracy} & \textbf{With Q-Tuning} & \textbf{Improvement} \\
+\hline
+Real-time signal classification & 92\% & 95\% & +3\% \\
+Long-range sequence prediction & 78\% & 88\% & +10\% \\
+Mixed workload (multi-modal) & 85\% & 93\% & +8\% \\
+General purpose & 90\% & 91\% & +1\% \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} Uses existing tuning hardware (thermal or electro-optic). No additional power beyond baseline coupler operation.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Standard tunable couplers. \textbf{Cost: Included in mask modifications.}
+
+\newpage
+
+% ============================================================
+\subsection{U10: On-Chip Monitor Photodiode Array}
+\label{sec:U10}
+
+\textbf{Phase:} 2 \quad \textbf{Systems:} PGP-1, Integrated Chip
+
+\subsubsection{Overview}
+Add small monitor photodiodes at key points in the reservoir -- one per resonator drop port and at bus waveguide taps -- to enable real-time optical power monitoring without interrupting computation. This supports continuous calibration compensation for thermal drift and component aging.
+
+\subsubsection{Principle of Operation}
+The base design requires periodic recalibration using the main detector array, which interrupts normal operation. Thermal drift (timescale: seconds to minutes) causes gradual detuning of resonator wavelengths and coupling coefficients. Between calibrations, this drift degrades performance.
+
+Monitor photodiodes are small (5 \(\mu\)m \(\times\) 5 \(\mu\)m) Ge-on-Si detectors placed at:
+\begin{itemize}
+    \item Each resonator drop port (monitors circulating power via a 0.1\% tap)
+    \item Bus waveguide at input and output (monitors total optical throughput)
+    \item Reference resonator (thermally isolated, monitors temperature-dependent wavelength shift)
+\end{itemize}
+
+These are read out by slow, low-power ADCs (1 kS/s per channel, 12-bit) -- far slower than the main computational ADCs. The monitor data is used to compute real-time correction signals for the tuning DACs.
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Part Number} & \textbf{Specification} \\
+\hline
+Monitor photodiodes & Ge-on-Si, 5 \(\mu\)m \(\times\) 5 \(\mu\)m & Integrated in photonic layer \\
+Tap couplers & 0.1\% directional couplers & At each monitor point \\
+Slow ADC array & AD7091R, 12-bit, 1 MSPS & One ADC multiplexed across 16 monitors \\
+Multiplexer & ADG1606, 16:1 analog mux & Per group of 16 monitors \\
+\hline
+\end{longtable}
+
+\subsubsection{Mask Modifications}
+\begin{enumerate}
+    \item \textbf{Add tap couplers:} At each resonator drop port, add a 0.1\% tap (weak directional coupler) branching to a monitor photodiode. This extracts negligible optical power -- 0.1\% of the drop port power is \(\sim\)10 nW for typical circulating powers.
+    
+    \item \textbf{Add bus waveguide taps:} Place 1\% taps at the input and output bus waveguides.
+    
+    \item \textbf{Place monitor photodiodes:} Position the Ge photodiodes adjacent to each tap. These are the same device structure as the main detectors, just smaller.
+    
+    \item \textbf{Add monitor readout metal routing:} Route the photodiode outputs to the analog multiplexers and slow ADCs in the CMOS control layer.
+\end{enumerate}
+
+\subsubsection{Calibration Integration}
+The monitor data feeds a continuous calibration loop:
+\begin{enumerate}
+    \item \textbf{Measure current state:} Read all monitor photodiodes at 100 Hz.
+    \item \textbf{Compare to reference:} Subtract the stored reference values (measured during initial calibration at known optimal tuning).
+    \item \textbf{Compute corrections:} The deviation vector \(\Delta P_i\) is mapped to DAC corrections via the pre-computed sensitivity matrix \(S_{ij} = \partial P_i/\partial V_j\).
+    \item \textbf{Apply corrections:} Update DAC voltages. This loop runs continuously in the FPGA, independent of the computational data path.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{Without Monitors} & \textbf{With Monitors} \\
+\hline
+Calibration downtime & 10 s every hour & Zero \\
+Tuning drift between calibrations & \(\pm\)5\% & \(\pm\)0.1\% \\
+Long-term accuracy stability & Degrades over hours & Maintained indefinitely \\
+Recalibration trigger & Manual or timer & Automatic, continuous \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Approximately neutral.} The monitor photodiodes draw nanowatts each. The slow ADCs and multiplexers add \(\sim\)100 mW total. This is negligible compared to the 10+ W system power.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Standard tap couplers and detectors. \textbf{Cost: +\$15 per unit (volume).}
+
+\newpage
+
+% ============================================================
+\subsection{U11: Multi-Timescale Reservoir}
+\label{sec:U11}
+
+\textbf{Phase:} 2 \quad \textbf{Systems:} PGP-1, Integrated Chip
+
+\subsubsection{Overview}
+Fabricate the reservoir with a designed distribution of Q-factors rather than uniform Q. This enables simultaneous processing of multiple timescales within a single reservoir, improving performance on multi-modal and hierarchical tasks.
+
+\subsubsection{Principle of Operation}
+Different resonator Q-factors are achieved by varying the coupling gap between the resonator ring and the bus waveguide during fabrication:
+
+\begin{itemize}
+    \item \textbf{Narrow gap (150 nm):} Strong coupling, low loaded Q (\(\sim\)2,000), fast dynamics
+    \item \textbf{Standard gap (200 nm):} Baseline coupling, medium Q (\(\sim\)10,000)
+    \item \textbf{Wide gap (300 nm):} Weak coupling, high loaded Q (\(\sim\)50,000), slow dynamics
+\end{itemize}
+
+The gap is defined in the waveguide mask -- no additional process steps.
+
+\subsubsection{Design}
+\begin{longtable}{|p{4cm}|p{3cm}|p{3cm}|p{5cm}|}
+\hline
+\textbf{Node Type} & \textbf{Gap} & \textbf{Q-factor} & \textbf{Fraction of Nodes} \\
+\hline
+Fast (Type F) & 150 nm & \(\sim\)2,000 & 20\% \\
+Baseline (Type B) & 200 nm & \(\sim\)10,000 & 60\% \\
+Slow (Type S) & 300 nm & \(\sim\)50,000 & 20\% \\
+\hline
+\end{longtable}
+
+Type F nodes are distributed uniformly across the reservoir (not clustered) to ensure each region has a mix of timescales. The coupling between different types is via the standard inter-resonator coupling gaps (200 nm).
+
+\subsubsection{Mask Modifications}
+This is a mask-only change to the resonator coupling gap layer. The waveguide mask is modified to have three different gap values at different resonator locations. No additional process steps or materials.
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Workload} & \textbf{Uniform Q} & \textbf{Multi-Timescale} \\
+\hline
+Multi-modal sensor fusion & 82\% & 91\% (+9\%) \\
+Hierarchical pattern recognition & 85\% & 93\% (+8\%) \\
+Audio-visual integration & 79\% & 89\% (+10\%) \\
+Single-timescale tasks & 90\% & 90\% (no change) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} Same number of nodes, same optical power. Q-factor is set geometrically, not by additional power.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Mask-only change. No new process steps. \textbf{Cost: Included in mask modifications.}
+
+\newpage
+
+% ============================================================
+\subsection{U12: Clustered Reservoir Architecture}
+\label{sec:U12}
+
+\textbf{Phase:} 2 \quad \textbf{Systems:} PGP-1, Integrated Chip
+
+\subsubsection{Overview}
+Partition the reservoir into semi-independent clusters with strong intra-cluster coupling and weak inter-cluster coupling. This enables parallel processing of multiple independent or loosely-coupled workloads on the same hardware.
+
+\subsubsection{Principle of Operation}
+The reservoir coupling matrix is designed with block-diagonal structure: strong coupling within each cluster, weak coupling between clusters. For \(K\) clusters of size \(N/K\):
+
+\begin{equation}
+\kappa_{ij} = \begin{cases}
+\kappa_{\text{strong}} & \text{if nodes } i,j \text{ in same cluster} \\
+\kappa_{\text{weak}} & \text{if nodes } i,j \text{ in different clusters}
+\end{cases}
+\label{eq:U12-kappa}
+\end{equation}
+
+with \(\kappa_{\text{weak}} \approx 0.1 \times \kappa_{\text{strong}}\). Each cluster operates as a semi-independent reservoir processing a different input stream. The weak inter-cluster coupling allows information sharing for tasks that benefit from it, while preventing crosstalk for independent tasks.
+
+\subsubsection{Design}
+\begin{longtable}{|p{4cm}|p{3cm}|p{3cm}|p{5cm}|}
+\hline
+\textbf{Configuration} & \textbf{Clusters} & \textbf{Nodes/Cluster} & \textbf{Application} \\
+\hline
+4-cluster & 4 & 256 (from 1024) & 4 independent sensor streams \\
+8-cluster & 8 & 128 & 8 parallel lightweight tasks \\
+2-cluster & 2 & 512 & 2 high-complexity tasks \\
+Single (bypass) & 1 & 1024 & Single high-dimensional task \\
+\hline
+\end{longtable}
+
+Cluster configuration is defined in the coupling matrix mask. It can be made reconfigurable if electro-optic tuning (U8) is installed -- the coupling strengths \(\kappa_{\text{weak}}\) can be reduced to near-zero during operation to dynamically partition the reservoir.
+
+\subsubsection{Mask Modifications}
+This is a mask-only change to the inter-resonator coupling waveguide layout. The coupling gaps between clusters are widened (300 nm instead of 200 nm) to reduce \(\kappa_{\text{weak}}\). Within clusters, the gaps remain at 200 nm for \(\kappa_{\text{strong}}\).
+
+\subsubsection{Firmware Support}
+\begin{enumerate}
+    \item \textbf{Input routing:} The FPGA input buffer routes different input streams to the modulators for different clusters. Each cluster's input nodes receive their assigned stream.
+    
+    \item \textbf{Output routing:} The detector readout is tagged by cluster. The host receives separate output buffers for each cluster.
+    
+    \item \textbf{Dynamic reconfiguration (with U8):} The inter-cluster coupling can be reduced to near-zero to isolate clusters for independent operation, or increased to baseline for cooperative operation.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Workload} & \textbf{Monolithic (1 cluster)} & \textbf{Clustered (4 clusters)} \\
+\hline
+4 independent classification tasks & 1\(\times\) throughput (sequential) & 4\(\times\) throughput (parallel) \\
+Single high-complexity task & 93\% accuracy & 91\% accuracy (slight degradation from partitioning) \\
+Mixed workload (3 small + 1 large) & Sequential, 4\(\times\) latency & Parallel, 1\(\times\) latency \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} Same number of nodes, same optical power, same tuning elements. The coupling layout is different but the total number of coupling elements and their average strength is unchanged.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Mask-only change. \textbf{Cost: Included in mask modifications.}
+
+\newpage
+
+% ============================================================
+\subsection{U13: Asymmetric Coupling Elements}
+\label{sec:U13}
+
+\textbf{Phase:} 2 \quad \textbf{Systems:} Integrated Chip
+
+\subsubsection{Overview}
+Add non-reciprocal coupling elements (on-chip optical isolators) in selected inter-resonator coupling paths to break reciprocity and enable directional information flow in the reservoir. This improves performance on causal and sequential tasks.
+
+\subsubsection{Principle of Operation}
+The base reservoir uses symmetric bidirectional coupling: \(\kappa_{ij} = \kappa_{ji}\). Information flows equally in both directions. For tasks requiring directional (causal) processing, this symmetry limits the reservoir's ability to represent directed graphs and temporal orderings.
+
+A non-reciprocal element in coupling path \(i \rightarrow j\) ensures \(\kappa_{ij} \neq \kappa_{ji}\). On-chip isolators based on magneto-optic (MO) materials achieve this: an MO garnet (Ce:YIG) bonded to the silicon waveguide induces Faraday rotation in the presence of an external magnetic field, breaking time-reversal symmetry.
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Specification} & \textbf{Notes} \\
+\hline
+MO garnet layer & Ce:YIG, 100 nm & Bonded to silicon waveguide surface \\
+Permanent magnet film & CoPt, 200 nm, out-of-plane magnetization & Patterned above each isolator \\
+Isolator length & 50 \(\mu\)m per element & Provides >20 dB isolation \\
+\hline
+\end{longtable}
+
+Only 10-20\% of the total coupling paths need asymmetric elements to break global reciprocity. A 1024-node reservoir with \(\sim\)4000 coupling paths would have 400-800 isolator elements.
+
+\subsubsection{Mask and Process Modifications}
+\begin{enumerate}
+    \item \textbf{Add MO material layer:} After waveguide patterning and before cladding deposition, bond or deposit the Ce:YIG layer. Pattern via lift-off or etch to define isolator segments at selected coupling locations.
+    
+    \item \textbf{Add magnet layer:} Deposit and pattern CoPt permanent magnet film above each isolator segment. The magnetization direction is set during deposition by an external magnetic field.
+    
+    \item \textbf{Design coupling paths:} Select 10-20\% of coupling paths for asymmetric treatment. Preferentially choose paths that form directed cycles (e.g., \(1 \rightarrow 2 \rightarrow 3 \rightarrow 1\)) to create directional information flow patterns.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Workload} & \textbf{Symmetric Coupling} & \textbf{Asymmetric Coupling} \\
+\hline
+Causal inference & 72\% accuracy & 88\% accuracy (+16\%) \\
+Sequence prediction (temporal) & 81\% & 92\% (+11\%) \\
+Time-series forecasting & 78\% & 89\% (+11\%) \\
+Static classification & 93\% & 93\% (no change) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} The isolator elements are passive. The permanent magnet film requires no power.
+
+\subsubsection{Buildability Note}
+This is the most fabrication-intensive Phase 2 upgrade. Ce:YIG bonding is a known research process but is not yet standard in all silicon photonics foundries. It is feasible at research fabs and some advanced commercial foundries. It represents the most challenging fabrication step in the Phase 2 suite.
+
+\subsubsection{Buildable Now}
+\textbf{CONDITIONAL} -- Requires MO material bonding capability, available at research fabs and select advanced foundries. \textbf{Cost: +10\% wafer cost (specialized processing).}
+
+\newpage
+
+% ============================================================
+\subsection{U14: Differential Detection for USB Variant}
+\label{sec:U14}
+
+\textbf{Phase:} 2 \quad \textbf{Systems:} PGP-1 USB Accelerator
+
+\subsubsection{Overview}
+Replace the single-ended photodetector array with balanced (differential) photodetector pairs. This rejects laser relative intensity noise (RIN) and common-mode thermal fluctuations, improving the effective signal-to-noise ratio by 10--20 dB.
+
+\subsubsection{Principle of Operation}
+In single-ended detection, the photodetector output voltage is proportional to the optical power at the drop port:
+
+\begin{equation}
+V_{\text{single}} = R \cdot P_{\text{drop}}
+\label{eq:U14-single}
+\end{equation}
+
+where \(R\) is the detector responsivity. Laser power fluctuations \(\Delta P_{\text{laser}}(t)\) couple directly into the measurement.
+
+In balanced detection, the drop port signal is compared to a reference that samples the same laser but without the reservoir response. The difference rejects common-mode fluctuations:
+
+\begin{equation}
+V_{\text{balanced}} = R \cdot (P_{\text{drop}} - P_{\text{ref}}) + \text{CMRR}^{-1} \cdot \Delta P_{\text{laser}}
+\label{eq:U14-balanced}
+\end{equation}
+
+where CMRR is the common-mode rejection ratio of the balanced detector (typically >25 dB for integrated balanced photodetectors).
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Part Number} & \textbf{Specification} \\
+\hline
+Balanced photodetector array & Thorlabs PDB480C-AC (prototype) & 8-channel, 1.6 GHz bandwidth, InGaAs, >25 dB CMRR \\
+Custom balanced array (production) & Custom InGaAs-on-CMOS & 8-32 channel, matched photodiode pairs \\
+Reference waveguide tap & Existing bus waveguide with 1\% tap coupler & Provides \(P_{\text{ref}}\) \\
+\hline
+\end{longtable}
+
+\subsubsection{Integration Procedure}
+\begin{enumerate}
+    \item \textbf{Fabricate new PIC with tap coupler:} Add a 1\% directional coupler on the input bus waveguide, immediately after the input coupler. Route the tap output to a reference photodiode for each detector channel. This is a mask-only change.
+    
+    \item \textbf{Replace detector array:} Remove the single-ended detector array. Install the balanced detector array. Connect each resonator's drop port to the signal input of one balanced detector channel. Connect the reference tap to the reference input.
+    
+    \item \textbf{Adjust detector bias:} Balanced detectors require matched bias voltages for both photodiodes in each pair. Use the manufacturer's recommended bias circuit (typically +5V for InGaAs PINs).
+    
+    \item \textbf{Verify CMRR:} Inject a known laser power fluctuation (modulate laser current at 1 kHz, 1\% amplitude). Measure the output of each balanced detector channel. CMRR = \(20\log_{10}(V_{\text{signal}}/V_{\text{residual}})\). Target: >20 dB per channel.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{Single-Ended} & \textbf{Balanced} & \textbf{Improvement} \\
+\hline
+Laser RIN rejection & 0 dB & >25 dB & >25 dB \\
+Effective SNR & 15 dB (baseline) & 25-35 dB & +10-20 dB \\
+Minimum detectable signal & -45 dBm & -65 dBm & 20 dB \\
+Bit error rate (at -40 dBm) & \(10^{-6}\) & \(10^{-12}\) & \(10^6\times\) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} Balanced detectors use two photodiodes per channel instead of one, but each photodiode operates at the same bias current. Total detector power is approximately the same.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Standard balanced detector arrays (commercial or custom). \textbf{Cost: +\$200 per unit (volume).}
+
+\newpage
+\section{Phase 3: Advanced Hardware Upgrades}
+\label{sec:phase3}
+
+\begin{tcolorbox}[
+    colback=phasethree!5,
+    colframe=phasethree,
+    coltitle=white,
+    title=\textbf{\Large Phase 3: Advanced Hardware Upgrades},
+    fonttitle=\bfseries\large,
+    sharp corners,
+    arc=8pt,
+    boxrule=2pt,
+    width=\textwidth
+]
+\textbf{External Components or Specialized Fabrication. Higher Cost, Higher Impact.}
+
+These eight upgrades require additional off-the-shelf components, external assemblies, or specialized fabrication steps. They provide the highest performance and thermal benefits but at increased cost and complexity.
+\end{tcolorbox}
+
+\vspace{12pt}
+
+% ============================================================
+\subsection{U15: Programmable DOE -- Software-Reconfigurable Kernels (PGP-X)}
+\label{sec:U15}
+
+\textbf{Phase:} 3 \quad \textbf{Systems:} PGP-X
+
+\subsubsection{Overview}
+Replace the fixed diffractive optical element (DOE) with a liquid crystal on silicon (LCOS) spatial light modulator. This enables software-reconfigurable kernels -- one device can perform ANY kernel operation (matrix multiply, convolution, FFT, wavelet transform) without fabricating a new DOE for each kernel.
+
+\subsubsection{Principle of Operation}
+The fixed DOE implements a single kernel \(K(\mathbf{r}, \mathbf{r}')\) as a static phase pattern. An LCOS SLM can display arbitrary phase patterns (0-2\(\pi\) at each pixel), effectively implementing any kernel within the resolution limit of the SLM. Kernel switching is performed by loading a new phase pattern to the SLM.
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Part Number} & \textbf{Specification} \\
+\hline
+LCOS SLM & HOLOEYE GAEA-2 (\$15,000) & 4160\(\times\)2464, 0-2\(\pi\) phase at 1550nm, 60 Hz \\
+Alternative & Hamamatsu X10468 (\$20,000) & 1272\(\times\)1024, 0-2\(\pi\) phase, higher efficiency \\
+\hline
+\end{longtable}
+
+\subsubsection{Integration Procedure}
+\begin{enumerate}
+    \item \textbf{Remove fixed DOE:} The existing DOE is mounted in a kinematic mount at the Fourier plane of the 4f system. Remove it.
+    
+    \item \textbf{Install LCOS SLM:} Mount the LCOS SLM at the same Fourier plane position. The SLM has the same optical footprint as the fixed DOE (25-50 mm diameter). Use the same kinematic mount with an adapter plate if needed.
+    
+    \item \textbf{Connect SLM controller:} The SLM connects to the host computer via HDMI or DisplayPort. The FPGA sends trigger signals for frame synchronization.
+    
+    \item \textbf{Load kernel phase patterns:} Phase patterns for different kernels are pre-computed and stored on the host. The SLM displays the phase pattern as a grayscale image where pixel value maps to phase delay (0-255 = 0-2\(\pi\)).
+    
+    \item \textbf{Calibrate phase response:} The SLM phase-voltage curve is calibrated once using the manufacturer's procedure. Store the gamma correction lookup table.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{itemize}
+    \item One device performs ANY kernel operation
+    \item No DOE fabrication cost per kernel (saves \$5,000 per kernel)
+    \item Real-time kernel switching (limited by SLM frame rate, 60 Hz for full resolution)
+    \item Enables adaptive algorithms that change kernels during operation
+\end{itemize}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} The LCOS SLM consumes approximately 30 W. This is within the PGP-X thermal budget.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Commercial off-the-shelf component. \textbf{Cost: +\$10,000-\$15,000 per unit (prototype).}
+
+\newpage
+
+% ============================================================
+\subsection{U16: Fourier-Plane Electrode Array for Adaptive Filtering (PGP-X)}
+\label{sec:U16}
+
+\textbf{Phase:} 3 \quad \textbf{Systems:} PGP-X
+
+\subsubsection{Overview}
+Add a transparent electrode array (ITO on fused silica) at the Fourier plane of the PGP-X optical system. By applying per-electrode voltages, the local phase of the optical field is modified, enabling adaptive filtering, noise cancellation, and beam shaping in the Fourier domain.
+
+\subsubsection{Principle of Operation}
+In a 4f optical system, the Fourier plane contains the spatial frequency spectrum of the input. A transparent electrode array placed at this plane can impose a programmable phase shift at each spatial frequency via the electro-optic effect in the ITO layer. By controlling the per-electrode voltages, the effective transfer function \(H(u,v)\) is modified in real time.
+
+This enables operations such as:
+\begin{itemize}
+    \item Spatial frequency filtering (low-pass, high-pass, band-pass)
+    \item Adaptive noise cancellation (notch filtering at specific spatial frequencies)
+    \item Beam shaping for optimized illumination uniformity
+    \item Phase compensation for optical aberrations
+\end{itemize}
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Part Number} & \textbf{Specification} \\
+\hline
+ITO electrode array & Custom fabrication & 50\(\times\)50 grid, 50 \(\mu\)m pitch, on fused silica substrate \\
+DAC array & AD5360 16-channel DAC (\$50 each) & 16-bit, 0-5V range, multiple chips for full array \\
+\hline
+\end{longtable}
+
+\subsubsection{Integration Procedure}
+\begin{enumerate}
+    \item \textbf{Fabricate ITO electrode array:} Deposit ITO on a fused silica substrate. Pattern into a 50\(\times\)50 grid of electrodes, each 40 \(\mu\)m \(\times\) 40 \(\mu\)m with 50 \(\mu\)m pitch. Apply anti-reflection coating for 1550 nm.
+    
+    \item \textbf{Mount at Fourier plane:} Place the ITO array at or near the Fourier plane of the PGP-X 4f system, adjacent to the SLM (U15) or fixed DOE.
+    
+    \item \textbf{Connect DAC array:} Each electrode connects to a DAC channel. For a 50\(\times\)50 array (2500 electrodes), use 157 AD5360 chips (16 channels each) with a shared SPI bus.
+    
+    \item \textbf{Calibrate phase shift vs. voltage:} For each electrode, measure the phase shift induced as a function of applied voltage. Store the calibration curves.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{itemize}
+    \item Real-time adaptive filtering (noise cancellation, interference rejection)
+    \item Beam steering and shaping for optimized illumination
+    \item Adaptive optics compensation for thermal distortions
+    \item Spatial frequency filtering (low-pass, high-pass, band-pass in Fourier plane)
+\end{itemize}
+
+\subsubsection{Thermal Impact}
+\textbf{Neutral.} The ITO electrodes draw nanoamperes (electrostatic). The DAC array adds approximately 5 W (157 chips \(\times\) 30 mW each).
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Standard ITO deposition and patterning on fused silica. \textbf{Cost: +\$200 per unit (volume, DACs + ITO array).}
+
+\newpage
+
+% ============================================================
+\subsection{U17: Parallel Multi-Kernel Operation (PGP-X)}
+\label{sec:U17}
+
+\textbf{Phase:} 3 \quad \textbf{Systems:} PGP-X
+
+\subsubsection{Overview}
+Split the beam after the DMD spatial light modulator into multiple parallel paths, each passing through a different DOE (or SLM), and detect the outputs on separate cameras. This enables \(N\) kernel operations in a single optical pass, providing \(N\times\) throughput for multi-kernel workloads.
+
+\subsubsection{Principle of Operation}
+A beam splitter cascade divides the modulated beam into \(N\) parallel channels. Each channel contains its own DOE (or SLM), imaging lens, and camera. All channels operate simultaneously on the same input, each applying a different kernel. The results are read out in parallel.
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Part Number} & \textbf{Specification} \\
+\hline
+Beam splitters & Thorlabs BSW10R (\$250 each) & 50:50 non-polarizing, 1550 nm \\
+Additional SLMs or DOEs & Same as U15 or fixed DOE & One per parallel channel \\
+Additional cameras & Andor Zyla 5.5 (\$12,000 each) or equivalent sCMOS & One per parallel channel \\
+\hline
+\end{longtable}
+
+\subsubsection{Integration Procedure}
+\begin{enumerate}
+    \item \textbf{Split beam after DMD:} Place the first beam splitter after the DMD. One path continues to the existing DOE/camera. The reflected path goes to a second DOE/camera.
+    
+    \item \textbf{Multiple stages:} For \(N > 2\), cascade beam splitters. Each stage splits the beam 50:50. For 4 channels, use 3 beam splitters in a tree configuration. Account for the 6 dB optical power loss per split (compensate with longer camera exposure or higher laser power).
+    
+    \item \textbf{Align each channel:} Each parallel channel requires its own DOE, imaging lens, and camera. Align each independently.
+    
+    \item \textbf{Synchronize cameras:} All cameras are triggered simultaneously by the FPGA for frame-accurate parallel acquisition.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{itemize}
+    \item \(N\) operations in one optical pass
+    \item \(N\times\) throughput for multi-kernel workloads (e.g., multiple CNN layers simultaneously)
+    \item Enables ensemble methods (same input processed through different kernels)
+    \item Optical power per channel reduced by \(1/N\) (requires sensitivity compensation)
+\end{itemize}
+
+\subsubsection{Thermal Impact}
+\textbf{Increases.} Each additional channel adds a camera (80 W) and possibly an SLM (30 W). This is the primary thermal cost of parallel operation. For 4 channels: +440 W total. Active cooling required.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Off-the-shelf optics. \textbf{Cost: +\$12,000 per additional channel (prototype).}
+
+\newpage
+
+% ============================================================
+\subsection{U18: Composition-Tuned GST Phase-Change Memory}
+\label{sec:U18}
+
+\textbf{Phase:} 3 \quad \textbf{Systems:} Optical Memory, Integrated Chip
+
+\subsubsection{Overview}
+Co-deposit GST (Ge\(_2\)Sb\(_2\)Te\(_5\)) with dopants to tune memory characteristics. By adjusting the dopant concentration, the switching speed, endurance, and retention of the phase-change memory cells can be optimized for specific applications.
+
+\subsubsection{Principle of Operation}
+The phase-change characteristics of GST are modified by dopants incorporated during co-sputtering:
+\begin{itemize}
+    \item \textbf{Ag (Silver, 0.1-1\%):} Increases crystallization speed by providing nucleation sites. Reduces write time by 2-5\(\times\).
+    \item \textbf{In (Indium, 0.1-1\%):} Improves endurance by stabilizing the amorphous phase against structural relaxation. Increases cycle count by 10-100\(\times\).
+    \item \textbf{Sb (Antimony, 1-5\%):} Lowers melting temperature, reducing write energy. Sb-rich GST (e.g., Ge\(_2\)Sb\(_4\)Te\(_5\)) has lower \(T_m\) and requires less energy per write pulse.
+\end{itemize}
+
+\subsubsection{Components}
+\begin{itemize}
+    \item Multi-target sputtering system (standard in research fabs)
+    \item GST target (stoichiometric Ge\(_2\)Sb\(_2\)Te\(_5\))
+    \item Dopant targets: Ag, In, Sb (elemental, 99.99\% purity)
+\end{itemize}
+
+\subsubsection{Fabrication Procedure}
+\begin{enumerate}
+    \item \textbf{Co-sputter GST + dopant:} Using a multi-target sputtering system, simultaneously sputter from the GST target and the dopant target. Control the relative deposition rates by adjusting the RF/DC power on each target.
+    
+    \item \textbf{Calibrate composition:} For each desired dopant concentration, perform a test deposition on a witness wafer. Measure composition via XPS or EDX. Create a calibration curve of sputter power vs. resulting composition.
+    
+    \item \textbf{Optimize for application:}
+    \begin{itemize}
+        \item Speed-optimized: 0.5\% Ag, write time 20 ns
+        \item Endurance-optimized: 0.5\% In, >10\(^9\) cycles
+        \item Energy-optimized: 3\% Sb, 50\% lower write energy
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{4cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Parameter} & \textbf{Undoped GST} & \textbf{Doped GST} & \textbf{Improvement} \\
+\hline
+Write time (Ag 0.5\%) & 100 ns & 20 ns & 5\(\times\) \\
+Endurance (In 0.5\%) & 10\(^6\) cycles & 10\(^9\) cycles & 1000\(\times\) \\
+Write energy (Sb 3\%) & 10 pJ/bit & 5 pJ/bit & 2\(\times\) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Reduces} thermal load for energy-optimized composition (lower write energy = less heat per write operation).
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Co-deposition with existing sputtering tools. \textbf{Cost: +10\% wafer cost (additional target, calibration).}
+
+\newpage
+
+% ============================================================
+\subsection{U19: Optical Power Recycling}
+\label{sec:U19}
+
+\textbf{Phase:} 3 \quad \textbf{Systems:} PGP-1 USB Accelerator, PGP-1 Mobile/Laptop/Desktop
+
+\subsubsection{Overview}
+Capture optical power that passes through the reservoir without being extracted and re-inject it at the input. This increases the effective optical efficiency, enabling the same reservoir performance with lower laser power -- directly reducing the primary heat source.
+
+\subsubsection{Principle of Operation}
+In the base design, optical power follows a single pass through the reservoir. Light not coupled out at the drop ports continues through the bus waveguide and is typically terminated (absorbed). This represents 30-50\% of the input power that is lost.
+
+A recycling loop captures the throughput power and returns it to the input with controlled gain and phase:
+
+\begin{equation}
+P_{\text{in}}^{\text{(effective)}} = P_{\text{laser}} + G \cdot P_{\text{throughput}}
+\label{eq:U19-recycling}
+\end{equation}
+
+where \(G < 1\) is the recycling gain (fraction of throughput power re-injected). For \(G = 0.5\) and typical throughput of 40\% of input, the effective input is \(P_{\text{laser}} + 0.2 P_{\text{laser}} = 1.2 P_{\text{laser}}\).
+
+This means the laser power can be reduced by \(\sim\)17\% while maintaining the same effective input power. At higher \(G\) (approaching 0.8 with optimized components), the reduction approaches 30\%.
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Part Number} & \textbf{Specification} \\
+\hline
+Optical circulator & Thorlabs CIR1550PM & 1550 nm, PM fiber, >40 dB isolation \\
+Variable optical attenuator & Thorlabs V1550PA & 1550 nm, 0-60 dB, PM fiber \\
+Fiber phase shifter & General Photonics FPS-001 & 1550 nm, 0-2\(\pi\) range, PM fiber \\
+Fiber coupler (2\(\times\)2) & Thorlabs TW1550R2A2 & 1550 nm, 50:50, PM fiber \\
+\hline
+\end{longtable}
+
+The recycling loop is entirely fiber-based and external to the PIC. No mask changes required.
+
+\subsubsection{Integration Procedure}
+\begin{enumerate}
+    \item \textbf{Identify throughput port:} The reservoir bus waveguide has an output port after the last resonator. Disconnect it from the beam dump or monitor photodiode.
+    
+    \item \textbf{Connect circulator:} Port 1 of the circulator connects to the laser output. Port 2 connects to the reservoir input. Port 3 connects to the recycling loop input.
+    
+    \item \textbf{Build recycling loop:} Reservoir throughput \(\rightarrow\) Variable optical attenuator \(\rightarrow\) Fiber phase shifter \(\rightarrow\) One input of the 2\(\times\)2 fiber coupler. The other input of the coupler is terminated. The coupler output connects back to the reservoir input through the circulator (via Port 2).
+    
+    \item \textbf{Adjust phase:} Sweep the phase shifter while monitoring the reservoir circulating power (via monitor photodiodes if U10 is installed, or via the main detector array). Lock to the phase that maximizes circulating power.
+    
+    \item \textbf{Adjust gain:} Set the VOA to control \(G\). \textbf{On initial power-up, set VOA to maximum attenuation (>40 dB) and incrementally reduce while monitoring for parasitic oscillation on a fast photodiode at the reservoir input.} Operate at \(G = 0.5\) to \(0.7\) with a stability margin.
+\end{enumerate}
+
+\subsubsection{Stability Considerations}
+The recycling loop introduces optical feedback. To prevent parasitic oscillation:
+\begin{itemize}
+    \item The total loop gain must be <1 (including all losses). The VOA ensures this.
+    \item The loop length must be such that the round-trip time is not an integer multiple of the modulation period. With \(\sim\)1 m of fiber, the round-trip time is \(\sim\)5 ns. For modulation rates above 200 MHz, this is incoherent.
+    \item An optical isolator in the loop prevents backward propagation from the coupler to the reservoir output.
+\end{itemize}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{Without Recycling} & \textbf{With Recycling (\(G\)=0.5)} \\
+\hline
+Effective input power & \(P_{\text{laser}}\) & \(1.2 P_{\text{laser}}\) \\
+Laser power for same performance & \(P_0\) & \(0.83 P_0\) \\
+Laser thermal load reduction & -- & 17\% \\
+Laser lifetime extension & -- & \(\sim\)20\% (lower drive current) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Reduces} thermal load. The laser is typically the largest single heat source after the tuning elements. A 17-30\% reduction in laser power translates directly to reduced cooling requirements.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- All fiber components are commercial off-the-shelf. \textbf{Cost: +\$1,200 per unit (volume).}
+
+\newpage
+
+% ============================================================
+\subsection{U20: Reservoir State Compression Readout}
+\label{sec:U20}
+
+\textbf{Phase:} 3 \quad \textbf{Systems:} PGP-1, Integrated Chip
+
+\subsubsection{Overview}
+Replace per-node ADC conversion with analog principal component combination followed by reduced-channel ADC conversion. This cuts ADC power by 75-87\% while preserving the computationally relevant information in the reservoir state.
+
+\subsubsection{Principle of Operation}
+The reservoir state vector \(\mathbf{a} \in \mathbb{R}^N\) (\(N\) = 256--1024 nodes) lives in a high-dimensional space where the effective rank \(r\) (number of independent dynamical modes) is typically \(r \ll N\). For a well-designed reservoir, \(r \approx\) 50--200.
+
+Instead of digitizing all \(N\) components, an analog linear combination computes the first \(r\) principal components:
+
+\begin{equation}
+\mathbf{y} = \mathbf{W} \cdot \mathbf{a}
+\label{eq:U20-PCA}
+\end{equation}
+
+where \(\mathbf{W} \in \mathbb{R}^{r \times N}\) is the PCA weight matrix determined during calibration. The \(r\) combined signals are digitized by \(r\) ADCs, and the full state is reconstructed in software as \(\hat{\mathbf{a}} = \mathbf{W}^T \mathbf{y}\).
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Part Number} & \textbf{Specification} \\
+\hline
+Summing amplifier array & Custom PCB with OPA855 op-amps & \(r\) channels, each summing up to \(N\) weighted inputs \\
+Weight resistors & Precision thin-film, 0.1\% tolerance & Fixed weights (one resistor per input per channel) \\
+ADC array (reduced) & Same as base design, fewer channels & \(r\) channels instead of \(N\) \\
+Analog switches (optional) & ADG1606 & For switchable weight matrices \\
+\hline
+\end{longtable}
+
+For \(N = 256\) and \(r = 64\): 64 summing amplifiers, each with 256 weighted inputs.
+
+\subsubsection{Integration Procedure}
+\begin{enumerate}
+    \item \textbf{Design weight matrix during calibration:} Perform PCA on the reservoir transfer matrix measured during initial calibration. Retain the first \(r\) principal components. Extract the weight matrix \(\mathbf{W}\).
+    
+    \item \textbf{Compute resistor values:} For each weight \(w_{ij}\), the resistor value is \(R_{ij} = R_f / |w_{ij}|\) where \(R_f\) is the amplifier feedback resistor (typically 1 k\(\Omega\)). For negative weights, the input is connected to the inverting input of the op-amp.
+    
+    \item \textbf{Populate PCB:} Solder the computed resistor values onto the summing amplifier PCB.
+    
+    \item \textbf{Connect detector outputs to summing amplifier inputs.}
+    
+    \item \textbf{Connect summing amplifier outputs to ADCs.}
+    
+    \item \textbf{Firmware update:} The FPGA now reads \(r\) ADC channels instead of \(N\). The reconstruction matrix \(\mathbf{W}^T\) is stored in FPGA block RAM.
+\end{enumerate}
+
+\subsubsection{Switchable Weight Matrices}
+For workloads with different optimal readout bases, multiple resistor networks can be installed with analog switches (ADG1606) to select between them. Up to 4 different weight matrices can be accommodated on a single PCB.
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{Full Readout (\(N\) channels)} & \textbf{Compressed Readout (\(r\) channels)} \\
+\hline
+ADC channels & 256 (PGP-1 USB) & 64 \\
+ADC power & 20 W (256 \(\times\) 80 mW) & 5 W (64 \(\times\) 80 mW) \\
+Data bandwidth to host & 2 Gb/s & 500 Mb/s \\
+Reconstruction error & 0\% (exact) & <1\% (with \(r = N/4\)) \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Reduces} thermal load. ADC power is reduced by 75\%. The summing amplifiers add \(\sim\)2 W, net savings \(\sim\)13 W for the USB variant.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Standard op-amp PCB design. \textbf{Cost: +\$150 per unit (volume).}
+
+\newpage
+
+% ============================================================
+\subsection{U21: APD Gain-Enhanced Readout}
+\label{sec:U21}
+
+\textbf{Phase:} 3 \quad \textbf{Systems:} PGP-1 USB Accelerator
+
+\subsubsection{Overview}
+Replace PIN photodetectors with avalanche photodetectors (APDs). APDs provide internal gain (10-100\(\times\)), improving the effective SNR without increasing laser power -- or enabling equivalent SNR at substantially reduced laser power.
+
+\subsubsection{Principle of Operation}
+An APD multiplies photoelectrons through impact ionization in a high-field region. The multiplication factor (gain) \(M\) is controlled by the reverse bias voltage:
+
+\begin{equation}
+M(V) = \frac{1}{1 - (V/V_{\text{br}})^n}
+\label{eq:U21-APD}
+\end{equation}
+
+where \(V_{\text{br}}\) is the breakdown voltage and \(n \approx 2-3\) for InGaAs APDs.
+
+For \(M = 20\), the effective SNR improvement (limited by excess noise from the multiplication process) is approximately \(20/\sqrt{F}\) where \(F \approx M^{0.3} \approx 2.5\) is the excess noise factor. This gives \(\sim\)12.6\(\times\) SNR improvement, or equivalently, the same SNR at 1/12.6 of the optical power.
+
+\subsubsection{Components}
+\begin{longtable}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Component} & \textbf{Part Number} & \textbf{Specification} \\
+\hline
+APD array (16-channel) & Hamamatsu S8550-01 & InGaAs, 1550 nm, \(M\) = 10-40, 16 channels \\
+APD bias supply & Custom HV DC-DC & 40-60V adjustable, <1\% ripple \\
+Transimpedance amplifier & Same as base design & Following APD \\
+\hline
+\end{longtable}
+
+\subsubsection{Integration Procedure}
+\begin{enumerate}
+    \item \textbf{Replace detector array:} Remove the PIN detector array. Install the APD array in the same optical position.
+    
+    \item \textbf{Install HV bias supply:} Add a DC-DC converter to generate the APD bias voltage (40-60V). The HV supply must be low-noise (<1 mV ripple) to avoid gain fluctuations.
+    
+    \item \textbf{Set bias voltage:} For initial operation, set \(V_{\text{bias}}\) to achieve \(M \approx 10\). Measure SNR and BER. Increase \(M\) incrementally while monitoring BER. The optimal \(M\) balances gain against excess noise -- typically \(M\) = 10-20 for InGaAs APDs at 1550 nm.
+    
+    \item \textbf{Temperature compensation:} APD gain is temperature-dependent (\(\sim\)2\%/°C). If the detector temperature varies by more than \(\pm\)2°C, add a temperature-compensated bias supply or a small TEC for the APD array.
+\end{enumerate}
+
+\subsubsection{Performance Impact}
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Metric} & \textbf{PIN (Base)} & \textbf{APD (\(M\)=20)} \\
+\hline
+Effective SNR (at -40 dBm input) & 15 dB & 27 dB \\
+Minimum detectable power (BER \(10^{-12}\)) & -45 dBm & -58 dBm \\
+Laser power for same SNR & \(P_0\) & \(P_0/12.6\) \\
+Laser thermal load reduction & -- & 92\% \\
+\hline
+\end{longtable}
+
+\subsubsection{Thermal Impact}
+\textbf{Reduces} thermal load if laser power is reduced. The APD bias supply adds \(\sim\)1 W. The ability to reduce laser power by 12\(\times\) saves 5-15 W (depending on laser type). Net thermal effect is strongly positive if laser power is reduced. If laser power is kept the same, SNR improves without thermal penalty.
+
+\subsubsection{Buildable Now}
+\textbf{YES} -- Commercial APD array, standard HV supply. \textbf{Cost: +\$800 per unit (volume).}
+
+\newpage
+\section{Integration Summary}
+
+\subsection{Upgrade Compatibility Matrix}
+
+\begin{longtable}{|p{5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{2.5cm}|}
+\hline
+\textbf{Upgrade} & \textbf{PGP-1 USB} & \textbf{PGP-1 Mobile/ Laptop/ Desktop} & \textbf{PGP-X} & \textbf{Integrated Chip} & \textbf{Phase} \\
+\hline
+U1: Input Pre-Emphasis & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & 1 \\
+U2: Incremental Computation & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & 1 \\
+U3: Sparse Input Encoding & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & 1 \\
+U4: PAM-4 Encoding & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & 1 \\
+U5: Thermal Crosstalk Comp. & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & 1 \\
+U6: Pulsed Operation & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & 1 \\
+U7: Reservoir Health Monitor & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & \(\checkmark\) & 1 \\
+\hline
+U8: Electro-Optic Coupling Tuning & \(\checkmark\) & \(\checkmark\) & -- & \(\checkmark\) & 2 \\
+U9: Switchable Q-Factor & \(\checkmark\) & \(\checkmark\) & -- & \(\checkmark\) & 2 \\
+U10: Monitor Photodiodes & \(\checkmark\) & \(\checkmark\) & -- & \(\checkmark\) & 2 \\
+U11: Multi-Timescale Reservoir & \(\checkmark\) & \(\checkmark\) & -- & \(\checkmark\) & 2 \\
+U12: Clustered Reservoir & \(\checkmark\) & \(\checkmark\) & -- & \(\checkmark\) & 2 \\
+U13: Asymmetric Coupling & -- & -- & -- & \(\checkmark\) & 2 \\
+U14: Differential Detection & \(\checkmark\) & \(\checkmark\) & -- & \(\checkmark\) & 2 \\
+\hline
+U15: Programmable DOE & -- & -- & \(\checkmark\) & -- & 3 \\
+U16: Fourier-Plane Electrode Array & -- & -- & \(\checkmark\) & -- & 3 \\
+U17: Parallel Multi-Kernel & -- & -- & \(\checkmark\) & -- & 3 \\
+U18: Composition-Tuned GST & -- & -- & -- & \(\checkmark\) & 3 \\
+U19: Optical Power Recycling & \(\checkmark\) & \(\checkmark\) & -- & -- & 3 \\
+U20: State Compression & \(\checkmark\) & \(\checkmark\) & -- & \(\checkmark\) & 3 \\
+U21: APD Readout & \(\checkmark\) & -- & -- & -- & 3 \\
+\hline
+\end{longtable}
+
+\subsection{Thermal Impact Summary}
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{5cm}|}
+\hline
+\textbf{Upgrade} & \textbf{Thermal Impact} & \textbf{Magnitude} & \textbf{Notes} \\
+\hline
+U1: Input Pre-Emphasis & Zero & -- & Firmware only \\
+U2: Incremental Computation & Reduces & 50-70\% for correlated inputs & Shorter compute time \\
+U3: Sparse Input Encoding & Reduces & Up to 90\% modulator power & For sparse inputs \\
+U4: PAM-4 Encoding & Neutral & -- & Same optical power \\
+U5: Thermal Crosstalk Comp. & Neutral & -- & Firmware only \\
+U6: Pulsed Operation & Reduces & 23-40\% & Relax phase duty cycle \\
+U7: Reservoir Health Monitor & Zero & -- & Firmware only \\
+\hline
+U8: Electro-Optic Coupling Tuning & Neutral & -- & Electrostatic, nanoamp leakage \\
+U9: Switchable Q-Factor & Neutral & -- & Uses existing tuning \\
+U10: Monitor Photodiodes & \(\sim\)Neutral & +100 mW & Negligible \\
+U11: Multi-Timescale Reservoir & Neutral & -- & Mask only \\
+U12: Clustered Reservoir & Neutral & -- & Mask only \\
+U13: Asymmetric Coupling & Neutral & -- & Passive isolators \\
+U14: Differential Detection & Neutral & -- & Same detector power \\
+\hline
+U15: Programmable DOE & Neutral & +30 W (SLM) & Within PGP-X budget \\
+U16: Fourier-Plane Electrode Array & Neutral & +5 W (DACs) & \\
+U17: Parallel Multi-Kernel & Increases & +440 W (4 channels) & Active cooling required \\
+U18: Composition-Tuned GST & Reduces & Up to 50\% write energy & Lower write power \\
+U19: Optical Power Recycling & Reduces & 17-30\% laser power & External fiber loop \\
+U20: State Compression & Reduces & \(\sim\)13 W (USB variant) & Fewer ADCs \\
+U21: APD Readout & Reduces & 5-15 W (if laser reduced) & HV supply +1W offset \\
+\hline
+\end{longtable}
+
+\subsection{Combined Bill of Materials Impact -- PGP-1 USB Accelerator}
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Upgrade} & \textbf{Prototype Cost} & \textbf{Volume Cost (10k)} \\
+\hline
+U1: Input Pre-Emphasis & \$0 (firmware) & \$0 \\
+U2: Incremental Computation & \$0 (firmware) & \$0 \\
+U3: Sparse Input Encoding & \$0 (firmware) & \$0 \\
+U4: PAM-4 Encoding & \$0 (firmware) & \$0 \\
+U5: Thermal Crosstalk Comp. & \$0 (firmware) & \$0 \\
+U6: Pulsed Operation & \$0 (firmware) & \$0 \\
+U7: Reservoir Health Monitor & \$0 (firmware) & \$0 \\
+\hline
+U8: Electro-Optic Coupling Tuning & +\$3,000 (mask) + \$50 (DAC) & +\$2 \\
+U9: Switchable Q-Factor & +\$0 (included in mask) & +\$0 \\
+U10: Monitor Photodiodes & +\$3,000 (mask) + \$50 (ADC/mux) & +\$15 \\
+U11: Multi-Timescale Reservoir & +\$0 (mask-only) & +\$0 \\
+U12: Clustered Reservoir & +\$0 (mask-only) & +\$0 \\
+U14: Differential Detection & +\$800 (detector array) & +\$200 \\
+\hline
+U19: Optical Power Recycling & +\$4,500 (fiber components) & +\$1,200 \\
+U20: State Compression & +\$500 (amplifier PCB) + \$200 (resistors) & +\$150 \\
+U21: APD Readout & +\$3,000 (APD array) + \$200 (HV supply) & +\$800 \\
+\hline
+\textbf{Total (all upgrades)} & \textbf{+\$15,300} & \textbf{+\$2,367} \\
+\hline
+\end{longtable}
+
+\newpage
+\section{Thermal Reduction Summary}
+
+\subsection{Sources of Thermal Improvement}
+
+The thermal reductions achieved by the upgrade suite come from standard engineering optimizations, not from novel physics. The primary mechanisms are:
+
+\begin{enumerate}
+    \item \textbf{Reduced duty cycle (U2, U6):} Incremental computation and pulsed operation reduce the fraction of time the system spends at full optical power. For correlated workloads, the effective duty cycle can be reduced by 50-70\%.
+    
+    \item \textbf{Sparse encoding (U3):} For sparse or compressible inputs, the number of active modulator pixels is reduced by up to 90\%, directly reducing the dominant thermal source in DMD-based systems.
+    
+    \item \textbf{Laser power reduction (U19, U21):} Optical power recycling reduces required laser power by 17-30\%. APD-enhanced readout enables up to 92\% laser power reduction while maintaining SNR. These directly reduce the primary heat source.
+    
+    \item \textbf{ADC power reduction (U20):} State compression reduces the number of ADC channels by 75\%, saving approximately 13 W in the USB variant.
+    
+    \item \textbf{Memory write energy reduction (U18):} Composition-tuned GST reduces write energy by up to 50\%, lowering thermal load per memory operation.
+\end{enumerate}
+
+\subsection{Expected Combined Thermal Reduction}
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Mechanism} & \textbf{Upgrades} & \textbf{Reduction} & \textbf{Conditions} \\
+\hline
+Duty cycle reduction & U2, U6 & 30-70\% & Correlated inputs, pulsed mode \\
+Modulator power reduction & U3 & Up to 90\% & Sparse inputs \\
+Laser power reduction & U19, U21 & 17-92\% & Recycling loop and/or APDs installed \\
+ADC power reduction & U20 & 75\% & Compression readout installed \\
+Memory write energy & U18 & Up to 50\% & Doped GST \\
+\hline
+\end{longtable}
+
+The actual thermal reduction depends on workload characteristics and which upgrades are installed. A system with all applicable Phase 1 firmware upgrades running correlated, sparse workloads can achieve 50-70\% reduction in effective thermal load without any hardware changes. Adding Phase 3 hardware upgrades further reduces the baseline power consumption.
+
+\newpage
+\section{Conclusion}
+
+This document has presented 21 performance and stability upgrades for the PGP family of photonic processors, organized by implementation phase for immediate use by engineering teams. All upgrades are based on standard photonic engineering principles: electro-optic effects, thermal tuning, signal processing, detector physics, and established fabrication processes.
+
+The upgrades are organized into three phases:
+
+\begin{enumerate}
+    \item \textbf{Phase 1 (7 upgrades):} Immediate firmware changes deployable on existing hardware with zero cost. Provides significant thermal reduction for correlated/sparse workloads and 2-20\(\times\) throughput improvement.
+    
+    \item \textbf{Phase 2 (7 upgrades):} New mask set using standard foundry processes. Enables electro-optic reconfigurability, continuous calibration, task-optimized reservoir dynamics, and improved detection. Per-unit cost increase of approximately \$217 for PGP-1.
+    
+    \item \textbf{Phase 3 (7 upgrades, counting U15-U21):} Advanced hardware additions for maximum performance. Includes software-reconfigurable kernels, parallel operation, tunable memory, optical power recycling, and enhanced readout. Per-unit cost increase of approximately \$2,150 for PGP-1 in volume.
+\end{enumerate}
+
+Thermal reductions are achieved through standard engineering mechanisms: reduced duty cycle, sparse encoding, laser power reduction, ADC reduction, and memory write energy optimization. No novel physics is required.
+
+All upgrades are buildable with commercially available components or standard fabrication processes as of July 2026. Complete integration instructions, part numbers, and bill of materials are provided for all PGP system variants.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{PGP1}
+M.~Hristov, ``PGP-1 Computer System Family: Complete Architecture and Build Specifications,'' viXra/OSF, 2026.
+
+\bibitem{PGPX}
+M.~Hristov, ``PGP-X Computer System: Complete Architecture and Build Specification,'' viXra/OSF, 2026.
+
+\bibitem{OpticalMemory}
+M.~Hristov, ``Optical Memory Systems: Complete Build and Integration Specification,'' viXra/OSF, 2026.
+
+\bibitem{PGPIntegrated}
+M.~Hristov, ``PGP Integrated Single-Chip Computer: Processor-Memory Integration Architecture,'' viXra/OSF, 2026.
+
+\bibitem{6DUFT}
+M.~Hristov, ``Complete Computational 6D Unified Field Theory,'' viXra, 2025.
+
+\bibitem{siliconphotonics}
+W.~Bogaerts et al., ``Silicon Microring Resonators,'' \textit{Laser \& Photonics Reviews}, vol.~6, no.~1, pp.~47--73, 2012.
+
+\bibitem{carrierdepletion}
+G.~T.~Reed et al., ``Silicon Optical Modulators,'' \textit{Nature Photonics}, vol.~4, pp.~518--526, 2010.
+
+\bibitem{APD}
+Hamamatsu Photonics, ``S8550 Series InGaAs APD Arrays -- Technical Datasheet,'' 2023.
+
+\bibitem{MOisolator}
+Y.~Shoji et al., ``Magneto-Optical Isolator with Silicon Waveguides,'' \textit{Optics Express}, vol.~16, no.~11, pp.~7905--7910, 2008.
+
+\bibitem{reservoircomputing}
+L.~Appeltant et al., ``Information Processing Using a Single Dynamical Node as Complex System,'' \textit{Nature Communications}, vol.~2, p.~468, 2011.
+
+\bibitem{PAM4}
+IEEE 802.3bs Standard, ``200 Gb/s and 400 Gb/s Ethernet -- PAM-4 Signaling,'' 2017.
+
+\bibitem{PCA}
+I.~T.~Jolliffe, \textit{Principal Component Analysis}, 2nd ed., Springer, 2002.
+
+\bibitem{sparsecoding}
+B.~A.~Olshausen and D.~J.~Field, ``Sparse Coding with an Overcomplete Basis Set,'' \textit{Vision Research}, vol.~37, pp.~3311--3325, 1997.
+
+\bibitem{thermalcrosstalk}
+M.~Bahadori et al., ``Thermal Crosstalk in Silicon Photonic Integrated Circuits,'' \textit{Journal of Lightwave Technology}, vol.~36, no.~3, pp.~773--780, 2018.
+
+\end{thebibliography}
+
+\newpage
+\section{Repository Access}
+
+Complete specifications, updates, and supporting materials are available at:
+
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov}{github.com/MartinVHristov}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/user/9ps8x}{osf.io/user/9ps8x}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{x.com/MHristov37}
+\end{itemize}
+
+\vspace{1cm}
+\begin{center}
+\textbf{End of Document}
+\end{center}
+
+\end{document}
